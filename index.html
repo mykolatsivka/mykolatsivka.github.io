@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Портфоліо Миколи Цівки, junior data analyst: SQL, BigQuery, Looker Studio, Tableau. / Portfolio of Mykola Tsivka, junior data analyst.">
+<meta name="theme-color" content="#060a13">
+<meta property="og:title" content="Микола Цівка — Junior Data Analyst">
+<meta property="og:description" content="SQL, BigQuery, Looker Studio, Tableau. Portfolio of Mykola Tsivka.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a13'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%236aa5ff'%3EМ%3C/text%3E%3C/svg%3E">
+<title>Микола Цівка — Junior Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060a13;
+  --bg2:#0a111f;
+  --panel:rgba(255,255,255,.035);
+  --panel-strong:rgba(255,255,255,.06);
+  --line:rgba(148,174,232,.16);
+  --ink:#eaf0ff;
+  --muted:#8c9ab9;
+  --accent:#6aa5ff;
+  --accent-ink:#04101f;
+  --warm:#ffb347;
+  --kw:#8fb8ff;--fn:#ffd479;--str:#9ad9a6;--cm:#6f7fa3;--num:#f4a7a0;
+  --display:"Unbounded","Onest",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --mx:50vw;--my:30vh;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(520px circle at var(--mx) var(--my),rgba(106,165,255,.10),transparent 60%);
+}
+body::after{ content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+main,footer,.top{position:relative;z-index:2}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--warm))}
+
+.top{position:fixed;top:14px;left:0;right:0;z-index:40;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(10,17,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:100%}
+.brand{font:700 13px var(--display);letter-spacing:.04em;text-decoration:none;color:var(--ink);margin-right:10px;white-space:nowrap}
+.brand i{color:var(--warm);font-style:normal}
+.pill ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.pill ul::-webkit-scrollbar{display:none}
+.pill li a{display:block;padding:8px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:color .2s,background .2s}
+.pill li a:hover{color:var(--ink)}
+.pill li a.on{background:var(--panel-strong);color:var(--ink)}
+
+.lang-sw{display:flex;margin-left:6px;border:1px solid var(--line);border-radius:999px;padding:3px;flex:0 0 auto}
+.lang-sw button{font:600 12px var(--mono);letter-spacing:.06em;padding:6px 11px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.lang-sw button:hover{color:var(--ink)}
+.lang-sw button.on{background:var(--accent);color:var(--accent-ink)}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:600 15px var(--body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{background:#8fbaff}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+
+.hero{position:relative;min-height:760px;padding:150px 0 70px;overflow:hidden;border-bottom:1px solid var(--line)}
+#bars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,19,.55) 0%,rgba(6,10,19,0) 35%,rgba(6,10,19,.85) 100%);z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.eyebrow{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warm);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1.name{font:700 clamp(26px,8.2vw,104px)/1 var(--display);letter-spacing:-.035em;text-transform:uppercase;margin:22px 0 34px;white-space:nowrap}
+h1.name .ln{display:inline-block;overflow:hidden;padding-bottom:.08em}
+h1.name .ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms + 150ms)}
+h1.name .w2 .ch{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+h1.name .sp{display:inline-block;width:.32em}
+@keyframes rise{from{transform:translateY(105%) rotate(4deg)}to{transform:none}}
+.role{font:500 clamp(17px,2.2vw,22px) var(--body);color:var(--muted);max-width:34ch}
+.role b{color:var(--ink);font-weight:600}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.fade-up{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{transform:translateY(18px);opacity:.0}to{transform:none;opacity:1}}
+
+.term{border:1px solid var(--line);border-radius:18px;background:rgba(8,13,25,.78);backdrop-filter:blur(10px);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);animation:fadeUp .9s .5s cubic-bezier(.2,.8,.2,1) both}
+.term-bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--muted)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a3858;display:block}
+.term-bar span{margin-left:auto}
+.term pre{margin:0;padding:18px 18px 8px;font:400 14px/1.7 var(--mono);color:#cfdcff;white-space:pre-wrap}
+.term .caret{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.res{margin:6px 18px 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font:400 13.5px var(--mono)}
+.res div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:9px 14px;border-top:1px solid var(--line)}
+.res div:first-child{border-top:0;background:var(--panel-strong);color:var(--muted);text-transform:uppercase;font-size:11.5px;letter-spacing:.08em}
+.res div:not(:first-child) span:first-child{color:var(--muted)}
+.res div:not(:first-child) span:last-child{color:var(--ink)}
+.res .live{color:var(--str)!important}
+
+.marquee{border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2);padding:16px 0}
+.mq-track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite}
+.mq-track span{font:600 15px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq-track span::after{content:"✦";color:var(--warm);font-size:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:96px 0 10px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font:700 clamp(28px,4.4vw,52px)/1.05 var(--display);letter-spacing:-.025em;text-transform:uppercase}
+.sec-head .idx{font:500 13px var(--mono);color:var(--warm);letter-spacing:.1em}
+
+.js .rv{opacity:.35;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+.cell:hover{border-color:rgba(106,165,255,.5);background:var(--panel-strong)}
+.cell h3{font:600 15px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.c-about{grid-column:span 7}
+.c-about p{font-size:19px;color:#cdd8f3;max-width:56ch}
+.c-about p+p{margin-top:14px;font-size:17px;color:var(--muted)}
+.c-num{grid-column:span 5;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:none;border:0;padding:0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.stat:first-child{grid-column:span 2;background:linear-gradient(135deg,rgba(106,165,255,.16),rgba(255,179,71,.07))}
+.stat b{font:700 clamp(40px,6vw,64px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:15px}
+
+.s-sql{grid-column:span 7}
+.s-vis{grid-column:span 5}
+.s-sheets{grid-column:span 4}
+.s-py{grid-column:span 4}
+.s-db{grid-column:span 4}
+.cell .num{position:absolute;right:20px;top:14px;font:700 44px var(--display);color:rgba(255,255,255,.05)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 13.5px var(--mono);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#d5e0fb;transition:transform .2s,border-color .2s,color .2s,background .2s;cursor:default}
+.chip:hover{transform:translateY(-3px);border-color:var(--warm);color:var(--warm);background:rgba(255,179,71,.07)}
+.cell p.sub{color:var(--muted);font-size:15.5px;margin-top:14px}
+
+.edu-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),transparent)}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-30px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--warm);box-shadow:0 0 0 6px rgba(255,179,71,.12)}
+.tl-item time{font:500 13px var(--mono);color:var(--warm);letter-spacing:.08em}
+.tl-item h3{font:600 20px var(--body);text-transform:none;letter-spacing:0;color:var(--ink);margin:4px 0 10px}
+.tl-item p{color:var(--muted);font-size:16px;max-width:60ch}
+.langs{display:grid;gap:12px}
+.lang{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lang:last-child{border-bottom:0}
+.lang b{font-weight:600}
+.lang span{font:500 13px var(--mono);color:var(--muted)}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots i{width:18px;height:5px;border-radius:3px;background:var(--line);display:block}
+.dots i.f{background:var(--accent)}
+
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--panel);transform-style:preserve-3d;transition:border-color .3s,transform .25s ease-out;will-change:transform}
+.feature:hover{border-color:rgba(106,165,255,.55)}
+.feature .txt{padding:38px}
+.feature h3{font:700 clamp(24px,3.2vw,36px)/1.1 var(--display);letter-spacing:-.02em;margin:14px 0 16px;text-transform:none}
+.feature p{color:var(--muted);margin-bottom:22px}
+.feature .chips{margin-bottom:26px}
+.viz{position:relative;min-height:320px;background:radial-gradient(circle at 70% 20%,rgba(106,165,255,.18),transparent 60%),var(--bg2);border-left:1px solid var(--line);display:flex;align-items:flex-end;padding:30px 30px 0;gap:10px}
+.viz .b{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--accent),rgba(106,165,255,.08));height:var(--h);transform-origin:bottom;transform:scaleY(.08);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*70ms);position:relative}
+.viz.in .b{transform:scaleY(1)}
+.viz .b:nth-child(3n){background:linear-gradient(180deg,var(--warm),rgba(255,179,71,.06))}
+.viz .rank{position:absolute;top:18px;left:22px;font:500 12px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.soon{margin-top:14px;border:1px dashed var(--line);border-radius:22px;padding:26px 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted)}
+.soon b{color:var(--ink);font-family:var(--display);font-weight:600}
+
+.cta{margin-top:96px;border-top:1px solid var(--line);padding:90px 0 70px;text-align:left}
+.cta h2{font:800 clamp(34px,7.5vw,96px)/.98 var(--display);letter-spacing:-.04em;text-transform:uppercase;max-width:14ch}
+.cta h2 em{font-style:normal;color:var(--warm)}
+.cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:44px}
+.cc{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--ink);word-break:break-word;transition:transform .2s,border-color .2s}
+.cc:hover{transform:translateY(-4px);border-color:var(--accent)}
+.cc small{display:block;font:500 12px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+#view-project{padding-top:96px}
+#view-project.enter,#view-home.enter{animation:view .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes view{from{opacity:.0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.back{display:inline-flex;gap:10px;align-items:center;margin:22px 0 26px;text-decoration:none;font:500 14px var(--mono);color:var(--muted)}
+.back:hover{color:var(--ink)}
+.p-head h1{font:700 clamp(34px,6.4vw,78px)/1 var(--display);letter-spacing:-.035em;text-transform:uppercase;margin:16px 0 24px;max-width:16ch}
+.p-head .lead{font-size:clamp(18px,2vw,21px);color:#c3cfeb;max-width:62ch}
+.p-head .chips{margin-top:24px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.kv div{border-top:1px solid var(--line);padding-top:14px}
+.kv small{display:block;font:500 12px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.kv b{font-weight:600}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.box h3{font:600 15px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.box p,.box li{color:#c3cfeb;font-size:16.5px}
+.box ul{margin:0;padding-left:20px}.box li+li{margin-top:6px}
+
+.er{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.er .t{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:16px 18px;transition:border-color .25s,background .25s,opacity .25s,transform .25s;cursor:default}
+.er .t code{font:600 14.5px var(--mono);color:var(--accent)}
+.er .t p{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.er.hov .t{opacity:.35}
+.er.hov .t.hit{opacity:1;border-color:var(--warm);background:rgba(255,179,71,.07);transform:translateY(-3px)}
+.er-note{margin-top:14px;min-height:28px;font:400 14px var(--mono);color:var(--muted)}
+.er-note b{color:var(--warm);font-weight:500}
+
+.shots{display:grid;gap:18px}
+.win{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
+.win-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--muted)}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#2a3858;display:block}
+.win-bar span{margin-left:8px}
+.win .ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 48px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 100%}
+.win .ph b{display:block;color:var(--ink);font:600 18px var(--display);margin-bottom:6px}
+.win img{display:block;width:100%;height:auto}
+.win figcaption{padding:12px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.looker{margin-top:18px}
+.win img{cursor:zoom-in;background:#fff}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.92);display:grid;place-items:center;padding:20px;overflow:auto;cursor:zoom-out}
+.lightbox img{max-width:96vw;max-height:92vh;object-fit:contain;background:#fff;border-radius:12px}
+
+.flow{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding:6px 2px 18px;scrollbar-width:thin}
+.node{flex:0 0 auto;min-width:150px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:14px 16px;cursor:pointer;font:inherit;transition:border-color .2s,background .2s,transform .2s}
+.node small{display:block;font:500 11.5px var(--mono);color:var(--warm);letter-spacing:.1em}
+.node b{display:block;font:500 14px var(--mono);color:var(--ink);margin-top:2px;word-break:break-word}
+.node:hover{transform:translateY(-3px);border-color:var(--accent)}
+.node.on{border-color:var(--accent);background:rgba(106,165,255,.12)}
+.link{flex:0 0 40px;align-self:center;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:flow 1s linear infinite;opacity:.7}
+@keyframes flow{to{background-position:24px 0}}
+.explorer{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px;margin-top:10px;align-items:start}
+.explain{position:sticky;top:90px;border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:24px}
+.explain small{font:500 12px var(--mono);color:var(--warm);letter-spacing:.1em;text-transform:uppercase}
+.explain h3{font:600 20px var(--mono);margin:8px 0 12px;color:var(--accent);word-break:break-word}
+.explain p{color:#c3cfeb;font-size:16px}
+.explain .btn{margin-top:18px;padding:10px 16px;font-size:14px}
+.codewin{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#070d1a;min-width:0}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 13px var(--mono);color:var(--muted)}
+.copy{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 13px var(--body);cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+pre.sql{position:relative;margin:0;padding:16px 0 20px;max-height:640px;overflow:auto;font:400 13.5px/1.7 var(--mono);color:#d4e0fb;counter-reset:l;scroll-behavior:smooth}
+pre.sql .l{display:block;counter-increment:l;padding:0 20px 0 0;white-space:pre;transition:opacity .3s,background .3s}
+pre.sql .l::before{content:counter(l);display:inline-block;width:44px;text-align:right;margin-right:18px;color:#3d4c73}
+pre.sql.focus .l{opacity:.28}
+pre.sql.focus .l.act{opacity:1;background:rgba(106,165,255,.09)}
+.k{color:var(--kw);font-weight:500}.f{color:var(--fn)}.s{color:var(--str)}.c{color:var(--cm);font-style:italic}.n{color:var(--num)}
+
+[hidden]{display:none!important}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .c-about,.c-num,.s-sql,.s-vis,.s-sheets,.s-py,.s-db{grid-column:span 12}
+  .edu-grid,.feature,.two,.explorer{grid-template-columns:1fr}
+  .viz{border-left:0;border-top:1px solid var(--line);min-height:240px}
+  .explain{position:static}
+  .er{grid-template-columns:repeat(2,1fr)}
+  .hero{padding-top:130px}
+}
+@media (max-width:520px){
+  .er{grid-template-columns:1fr}
+  .feature .txt{padding:26px 22px}
+  .brand{display:none}
+  .pill{padding-left:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .mq-track{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="top">
+  <div class="pill">
+    <a class="brand" href="#about">М<i>.</i>ЦІВКА</a>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="#about" data-sec="about">Про мене</a></li>
+        <li><a href="#skills" data-sec="skills">Навички</a></li>
+        <li><a href="#education" data-sec="education">Освіта</a></li>
+        <li><a href="#projects" data-sec="projects">Проєкти</a></li>
+        <li><a href="#contacts" data-sec="contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <div class="lang-sw" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<main id="view-home">
+  <div class="hero" id="hero">
+    <canvas id="bars" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="eyebrow fade-up">Портфоліо аналітика даних</div>
+        <h1 class="name" aria-label="Микола Цівка">
+          <span class="ln" aria-hidden="true" data-text="Микола Цівка"></span>
+        </h1>
+      </div>
+      <div class="hero-grid">
+      <div>
+        <p class="role fade-up" style="animation-delay:.7s"><b>Junior Data Analyst.</b> Перетворюю сирі дані на зрозумілі таблиці та візуалізації. SQL, BigQuery, Looker Studio, Tableau.</p>
+        <div class="actions fade-up" style="animation-delay:.85s">
+          <a class="btn primary" href="#projects">Дивитися проєкти <span class="arr">→</span></a>
+          <a class="btn" href="#contacts">Зв'язатися</a>
+        </div>
+      </div>
+      <div class="term" aria-label="Коротка інформація у вигляді SQL-запиту">
+        <div class="term-bar"><i></i><i></i><i></i><span>bigquery · mykola.sql</span></div>
+<pre><span id="typed">SELECT role, location, availability
+FROM mykola;</span><span class="caret"></span></pre>
+        <div class="res">
+          <div><span>поле</span><span>значення</span></div>
+          <div><span>role</span><span>Junior Data Analyst</span></div>
+          <div><span>location</span><span>Хмельницький, Україна</span></div>
+          <div><span>availability</span><span class="live">● віддалена робота</span></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span>SQL</span><span>BigQuery</span><span>Looker Studio</span><span>Tableau</span><span>Python</span><span>Google Sheets</span><span>Git</span><span>GitHub</span>
+      <span>SQL</span><span>BigQuery</span><span>Looker Studio</span><span>Tableau</span><span>Python</span><span>Google Sheets</span><span>Git</span><span>GitHub</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="about">
+      <div class="sec-head rv"><h2>Про мене</h2><span class="idx">01 / 05</span></div>
+      <div class="bento">
+        <div class="cell c-about rv">
+          <h3>Хто я</h3>
+          <p>Починаючий аналітик даних, студент спеціальності «Прикладна інформатика». Системно опановую повний цикл роботи з даними: від написання SQL-запитів у BigQuery до побудови інтерактивних дашбордів у Tableau та Looker Studio.</p>
+          <p>Упевнено працюю з JOIN, підзапитами, CTE та віконними функціями, користуюся Python і Google Sheets. Шукаю стартову позицію junior-аналітика даних, бажано у віддаленому форматі в міжнародній команді.</p>
+        </div>
+        <div class="c-num">
+          <div class="stat rv" style="--d:80ms"><b><span data-count="200">200</span></b><span>балів на НМТ з математики</span></div>
+          <div class="stat rv" style="--d:160ms"><b><span data-count="3">3</span></b><span>мови: українська, англійська, словацька</span></div>
+          <div class="stat rv" style="--d:240ms"><b><span data-count="2028">2028</span></b><span>рік завершення бакалаврату</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head rv"><h2>Навички</h2><span class="idx">02 / 05</span></div>
+      <div class="bento">
+        <div class="cell s-sql rv"><span class="num">01</span>
+          <h3>SQL · BigQuery</h3>
+          <div class="chips">
+            <span class="chip">SELECT</span><span class="chip">WHERE</span><span class="chip">GROUP BY</span><span class="chip">HAVING</span><span class="chip">JOIN</span><span class="chip">підзапити</span><span class="chip">CTE</span><span class="chip">CASE WHEN</span><span class="chip">UNION</span><span class="chip">UNNEST</span><span class="chip">VIEW</span><span class="chip">тимчасові таблиці</span>
+          </div>
+          <p class="sub">Віконні функції (ROW_NUMBER, RANK, LAG, LEAD), функції дати й часу та роботи з рядками, вкладені поля, оптимізація запитів.</p>
+        </div>
+        <div class="cell s-vis rv" style="--d:90ms"><span class="num">02</span>
+          <h3>Візуалізація</h3>
+          <div class="chips"><span class="chip">Tableau Public</span><span class="chip">Looker Studio</span></div>
+          <p class="sub">Розрахункові поля, аналітичні дашборди, звіти на основі даних із BigQuery.</p>
+        </div>
+        <div class="cell s-sheets rv"><span class="num">03</span>
+          <h3>Google Sheets</h3>
+          <div class="chips"><span class="chip">VLOOKUP</span><span class="chip">INDEX/MATCH</span><span class="chip">QUERY</span><span class="chip">зведені таблиці</span></div>
+          <p class="sub">Формули, діаграми, очищення й обробка даних, імпорт та експорт.</p>
+        </div>
+        <div class="cell s-py rv" style="--d:90ms"><span class="num">04</span>
+          <h3>Python</h3>
+          <div class="chips"><span class="chip">списки</span><span class="chip">словники</span><span class="chip">множини</span><span class="chip">функції</span><span class="chip">PEP8</span></div>
+          <p class="sub">Змінні й типи даних, рядки, кортежі, цикли, модулі.</p>
+        </div>
+        <div class="cell s-db rv" style="--d:180ms"><span class="num">05</span>
+          <h3>Бази даних · Інструменти</h3>
+          <div class="chips"><span class="chip">реляційні БД</span><span class="chip">нереляційні БД</span><span class="chip">нормалізація</span><span class="chip">Git</span><span class="chip">GitHub</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head rv"><h2>Освіта та мови</h2><span class="idx">03 / 05</span></div>
+      <div class="edu-grid">
+        <div class="cell rv">
+          <h3>Навчання</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <time>2025 — 2028</time>
+              <h3>Технічний університет у Кошицях</h3>
+              <p>Бакалавр, прикладна інформатика. Вища та дискретна математика, програмування, алгоритми та структури даних, ООП, бази даних, теорія ймовірностей і математична статистика, операційні системи, комп'ютерні мережі.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cell rv" style="--d:100ms">
+          <h3>Мови</h3>
+          <div class="langs">
+            <div class="lang"><div><b>Українська</b></div><div><span>рідна</span><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div></div>
+            <div class="lang"><div><b>Англійська</b></div><div><span>B2 · вище середнього</span><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
+            <div class="lang"><div><b>Словацька</b></div><div><span>B2 · вище середнього</span><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head rv"><h2>Проєкти</h2><span class="idx">04 / 05</span></div>
+      <article class="feature rv" id="feature">
+        <div class="txt">
+          <div class="eyebrow">SQL · BigQuery · Looker Studio</div>
+          <h3>Аналіз email-розсилок по країнах</h3>
+          <p>Один SQL-запит збирає набір даних про створення акаунтів і активність по листах (відправлення, відкриття, переходи) у розрізі країн, інтервалу відправлення, верифікації та статусу підписки. Поверх нього побудовано звіт у Looker Studio.</p>
+          <div class="chips"><span class="chip">CTE</span><span class="chip">UNION</span><span class="chip">віконні функції</span><span class="chip">DENSE_RANK</span></div>
+          <a class="btn primary" href="#project-email-analytics">Детальніше <span class="arr">→</span></a>
+        </div>
+        <div class="viz" id="viz" aria-hidden="true">
+          <span class="rank">топ країн · ілюстрація</span>
+          <div class="b" style="--h:86%;--k:0"></div><div class="b" style="--h:68%;--k:1"></div><div class="b" style="--h:57%;--k:2"></div><div class="b" style="--h:44%;--k:3"></div><div class="b" style="--h:38%;--k:4"></div><div class="b" style="--h:31%;--k:5"></div><div class="b" style="--h:24%;--k:6"></div><div class="b" style="--h:18%;--k:7"></div>
+        </div>
+      </article>
+      <div class="soon rv"><span><b>Далі</b> · дашборди в Tableau та аналіз даних у Google Sheets</span><span>з'являться, коли будуть готові</span></div>
+    </section>
+
+    <section id="contacts" class="cta" style="padding-bottom:0">
+      <div class="sec-head rv" style="margin-bottom:24px"><span class="idx">05 / 05 · Контакти</span></div>
+      <h2 class="rv">Давайте працювати <em>разом</em></h2>
+      <div class="cta-grid">
+        <a class="cc rv" href="mailto:mykolatsivka8@gmail.com"><small>Email</small>mykolatsivka8@gmail.com</a>
+        <a class="cc rv" style="--d:70ms" href="tel:+380678714137"><small>Телефон</small>+380 67 871 41 37</a>
+        <a class="cc rv" style="--d:140ms" href="https://www.linkedin.com/in/mykola-tsivka-0a19a03a4"><small>LinkedIn</small>mykola-tsivka-0a19a03a4</a>
+        <a class="cc rv" style="--d:210ms" href="https://github.com/mykolatsivka"><small>GitHub</small>mykolatsivka</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<main id="view-project" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">← до проєктів</a>
+    <div class="p-head">
+      <div class="eyebrow">Підсумковий проєкт · SQL Advanced</div>
+      <h1>Аналіз email-розсилок по країнах</h1>
+      <p class="lead">Один SQL-запит у BigQuery збирає набір даних про створення акаунтів і активність по листах. На його основі побудовано звіт у Looker Studio, що показує ключові ринки та динаміку відправлень.</p>
+      <div class="chips"><span class="chip">BigQuery</span><span class="chip">SQL</span><span class="chip">CTE</span><span class="chip">віконні функції</span><span class="chip">Looker Studio</span></div>
+      <div class="kv">
+        <div><small>Інструменти</small><b>BigQuery, Looker Studio</b></div>
+        <div><small>Таблиць у запиті</small><b>7</b></div>
+        <div><small>CTE</small><b>6</b></div>
+        <div><small>Результат</small><b>1 набір даних + звіт</b></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head"><h2>Задача</h2><span class="idx">01</span></div>
+      <div class="two">
+        <div class="box">
+          <h3>Що потрібно було зробити</h3>
+          <p>Зібрати дані, які дозволяють аналізувати динаміку створення акаунтів і активність користувачів за листами, порівнювати країни, визначати ключові ринки та сегментувати користувачів за параметрами акаунта.</p>
+        </div>
+        <div class="box">
+          <h3>Навіщо це бізнесу</h3>
+          <ul>
+            <li>побачити, у яких країнах найбільше нових акаунтів і листів;</li>
+            <li>порівняти, як відкривають листи й переходять по них різні сегменти;</li>
+            <li>відстежувати, як змінюється обсяг розсилок у часі.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Розрізи (групування)</h3>
+          <div class="chips"><span class="chip">date</span><span class="chip">country</span><span class="chip">send_interval</span><span class="chip">is_verified</span><span class="chip">is_unsubscribed</span></div>
+          <p style="margin-top:12px;font-size:15px">Для акаунтів дата означає дату створення, для листів дату відправки.</p>
+        </div>
+        <div class="box">
+          <h3>Метрики</h3>
+          <div class="chips"><span class="chip">account_cnt</span><span class="chip">sent_msg</span><span class="chip">open_msg</span><span class="chip">visit_msg</span><span class="chip">total_country_account_cnt</span><span class="chip">total_country_sent_cnt</span><span class="chip">rank_total_country_account_cnt</span><span class="chip">rank_total_country_sent_cnt</span></div>
+          <p style="margin-top:12px;font-size:15px">У результаті лишаються країни з рангом до 10 за акаунтами або за листами.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Дані</h2><span class="idx">02</span></div>
+      <div class="er" id="er">
+        <div class="t" data-name="account" data-rel="account_session email_sent"><code>account</code><p>id, send_interval, is_verified, is_unsubscribed</p></div>
+        <div class="t" data-name="account_session" data-rel="account session session_params"><code>account_session</code><p>account_id, ga_session_id</p></div>
+        <div class="t" data-name="session" data-rel="account_session"><code>session</code><p>date, дата сесії</p></div>
+        <div class="t" data-name="session_params" data-rel="account_session"><code>session_params</code><p>country, країна сесії</p></div>
+        <div class="t" data-name="email_sent" data-rel="account email_open email_visit"><code>email_sent</code><p>id_message, id_account, sent_date</p></div>
+        <div class="t" data-name="email_open" data-rel="email_sent"><code>email_open</code><p>id_message, відкриті листи</p></div>
+        <div class="t" data-name="email_visit" data-rel="email_sent"><code>email_visit</code><p>id_message, переходи по листах</p></div>
+      </div>
+      <p class="er-note" id="er-note">Наведи курсор на таблицю, щоб побачити, з чим вона з'єднується.</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Візуалізація</h2><span class="idx">03</span></div>
+      <div class="shots" id="shots">
+        <figure class="win" style="margin:0">
+          <div class="win-bar"><i></i><i></i><i></i><span>Looker Studio · сторінка 1</span></div>
+          <div class="ph"><div><b>Значення по країнах</b>account_cnt · total_country_sent_cnt · два рейтинги</div></div>
+          <figcaption>Загальні значення в розрізі країн: кількість акаунтів, листів і два рейтинги.</figcaption>
+        </figure>
+        <figure class="win" style="margin:0">
+          <div class="win-bar"><i></i><i></i><i></i><span>Looker Studio · сторінка 2</span></div>
+          <div class="ph"><div><b>Динаміка по даті</b>sent_msg, графік часових рядів</div></div>
+          <figcaption>Динаміка відправлених листів по даті: пік приблизно 5,4 тис. листів у середині грудня 2020 року, далі спад до лютого 2021.</figcaption>
+        </figure>
+      </div>
+      <p class="looker" id="looker-wrap" hidden><a class="btn primary" id="looker-link" href="#" target="_blank" rel="noopener">Відкрити звіт у Looker Studio ↗</a></p>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Розбір запиту</h2><span class="idx">04</span></div>
+      <div class="flow" id="flow" role="tablist" aria-label="Кроки запиту"></div>
+      <div class="explorer">
+        <div class="explain" id="explain">
+          <small id="ex-step">Весь запит</small>
+          <h3 id="ex-title">email_analytics.sql</h3>
+          <p id="ex-text">Обери крок над кодом, і я підсвічу відповідні рядки та поясню, що там відбувається.</p>
+          <button class="btn" type="button" id="ex-all">Показати весь код</button>
+        </div>
+        <div class="codewin">
+          <div class="codebar"><span>email_analytics.sql</span><button class="copy" type="button" id="copy-btn">Копіювати</button></div>
+<pre class="sql" id="sqlpre"><code id="sql">-- 1. Метрики акаунтів: дата = дата сесії, у якій акаунт зафіксовано
+WITH account_metrics AS (
+  SELECT
+    s.date AS date,
+    sp.country,
+    a.send_interval,
+    a.is_verified,
+    a.is_unsubscribed,
+    COUNT(DISTINCT a.id) AS account_cnt,
+    0 AS sent_msg,
+    0 AS open_msg,
+    0 AS visit_msg
+  FROM `DA.account` AS a
+  JOIN `DA.account_session` AS acs
+    ON a.id = acs.account_id
+  JOIN `DA.session` AS s
+    ON acs.ga_session_id = s.ga_session_id
+  JOIN `DA.session_params` AS sp
+    ON acs.ga_session_id = sp.ga_session_id
+  GROUP BY 1, 2, 3, 4, 5
+),
+
+-- 2. Метрики листів: sent_date має тип INT64 (дні від дати сесії),
+--    тому дату відправки рахуємо через DATE_ADD
+email_metrics AS (
+  SELECT
+    DATE_ADD(s.date, INTERVAL es.sent_date DAY) AS date,
+    sp.country,
+    a.send_interval,
+    a.is_verified,
+    a.is_unsubscribed,
+    0 AS account_cnt,
+    COUNT(DISTINCT es.id_message) AS sent_msg,
+    COUNT(DISTINCT eo.id_message) AS open_msg,
+    COUNT(DISTINCT ev.id_message) AS visit_msg
+  FROM `DA.email_sent` AS es
+  JOIN `DA.account` AS a
+    ON es.id_account = a.id
+  JOIN `DA.account_session` AS acs
+    ON a.id = acs.account_id
+  JOIN `DA.session` AS s
+    ON acs.ga_session_id = s.ga_session_id
+  JOIN `DA.session_params` AS sp
+    ON acs.ga_session_id = sp.ga_session_id
+  LEFT JOIN `DA.email_open` AS eo   -- LEFT JOIN, щоб не втратити листи без відкриття
+    ON es.id_message = eo.id_message
+  LEFT JOIN `DA.email_visit` AS ev  -- LEFT JOIN, щоб не втратити листи без переходів
+    ON es.id_message = ev.id_message
+  GROUP BY 1, 2, 3, 4, 5
+),
+
+-- 3. Об'єднання двох наборів
+combined AS (
+  SELECT * FROM account_metrics
+  UNION DISTINCT
+  SELECT * FROM email_metrics
+),
+
+-- 4. Склеюємо рядки акаунтів і листів з однаковим ключем розрізів
+final_groups AS (
+  SELECT
+    date, country, send_interval, is_verified, is_unsubscribed,
+    SUM(account_cnt) AS account_cnt,
+    SUM(sent_msg) AS sent_msg,
+    SUM(open_msg) AS open_msg,
+    SUM(visit_msg) AS visit_msg
+  FROM combined
+  GROUP BY 1, 2, 3, 4, 5
+),
+
+-- 5. Загальні підсумки по країні (віконні функції)
+country_totals AS (
+  SELECT
+    *,
+    SUM(account_cnt) OVER (PARTITION BY country) AS total_country_account_cnt,
+    SUM(sent_msg) OVER (PARTITION BY country) AS total_country_sent_cnt
+  FROM final_groups
+),
+
+-- 6. Рейтинги країн (окремим CTE, бо вікно не вкладається у вікно)
+ranked AS (
+  SELECT
+    *,
+    DENSE_RANK() OVER (ORDER BY total_country_account_cnt DESC) AS rank_total_country_account_cnt,
+    DENSE_RANK() OVER (ORDER BY total_country_sent_cnt DESC) AS rank_total_country_sent_cnt
+  FROM country_totals
+)
+
+-- 7. Фінальний фільтр: топ-10 за акаунтами АБО за листами
+SELECT *
+FROM ranked
+WHERE rank_total_country_account_cnt &lt;= 10
+   OR rank_total_country_sent_cnt &lt;= 10</code></pre>
+        </div>
+      </div>
+    </section>
+    <div style="height:96px"></div>
+  </div>
+</main>
+
+<div class="lightbox" id="lb" hidden role="dialog" aria-label="Image preview"><img alt=""></div>
+
+<footer>
+  <div class="wrap">
+    <span>© Микола Цівка</span>
+    <span>Junior Data Analyst · Хмельницький, Україна</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var LOOKER_URL = "";
+  var SHOT_SOURCES = ["shots/report-1.png", "shots/report-2.png"];
+
+  var home = document.getElementById('view-home');
+  var project = document.getElementById('view-project');
+  var PROJECT_HASH = 'project-email-analytics';
+  var HOME_IDS = ['about','skills','education','projects','contacts'];
+
+  var lang = 'uk';
+  try {
+    var saved = localStorage.getItem('lang');
+    if (saved === 'en' || saved === 'uk') lang = saved;
+    else if (!/^uk/i.test(navigator.language || '')) lang = 'en';
+  } catch(e){ if (!/^uk/i.test(navigator.language || '')) lang = 'en'; }
+  var NAME = {uk:'Микола Цівка', en:'Mykola Tsivka'};
+  var TITLES = {
+    home:{uk:'Микола Цівка — Junior Data Analyst', en:'Mykola Tsivka — Junior Data Analyst'},
+    project:{uk:'Аналіз email-розсилок — Микола Цівка', en:'Email campaign analysis — Mykola Tsivka'}
+  };
+  function updateTitle(){ document.title = (project.hidden ? TITLES.home : TITLES.project)[lang]; }
+
+  var nameH1 = document.querySelector('h1.name'), nameLn = nameH1.querySelector('.ln');
+  function buildName(){
+    var words = NAME[lang].split(' '), html = '', k = 0;
+    words.forEach(function(w, wi){
+      if (wi) html += '<span class="sp"></span>';
+      html += '<span class="w'+(wi+1)+'">';
+      for (var i=0;i<w.length;i++){ html += '<span class="ch" style="--i:'+(k++)+'">'+w[i]+'</span>'; }
+      html += '</span>';
+    });
+    nameLn.innerHTML = html;
+    nameH1.setAttribute('aria-label', NAME[lang]);
+  }
+  buildName();
+
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    var target;
+    if (h === PROJECT_HASH){
+      home.hidden = true; project.hidden = false; target = project;
+      window.scrollTo(0,0);
+      updateTitle();
+    } else {
+      var wasHidden = home.hidden;
+      project.hidden = true; home.hidden = false; target = home;
+      updateTitle();
+      if (HOME_IDS.indexOf(h) > -1){
+        var el = document.getElementById(h);
+        if (el) { if (wasHidden) { el.scrollIntoView({behavior:'instant'}); } else { el.scrollIntoView(); } }
+      } else if (wasHidden) { window.scrollTo(0,0); }
+      if (wasHidden) requestAnimationFrame(initReveal);
+    }
+    if (!reduce){ target.classList.remove('enter'); void target.offsetWidth; target.classList.add('enter'); }
+    heroRun = !home.hidden;
+    if (heroRun) loop();
+  }
+
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY/max,1) : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('pointermove', function(e){
+    document.documentElement.style.setProperty('--mx', e.clientX+'px');
+    document.documentElement.style.setProperty('--my', e.clientY+'px');
+  }, {passive:true});
+
+  var io, counted = {};
+  function initReveal(){
+    var items = document.querySelectorAll('.rv:not(.in), #viz:not(.in)');
+    if (!('IntersectionObserver' in window)){ items.forEach(function(n){n.classList.add('in');}); return; }
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          en.target.querySelectorAll('[data-count]').forEach(countUp);
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(n){ io.observe(n); });
+  }
+  function countUp(el){
+    if (counted[el.dataset.count+el.parentNode]) return;
+    var end = parseInt(el.getAttribute('data-count'),10);
+    if (reduce || !isFinite(end)) return;
+    var start = performance.now(), dur = 1400;
+    function step(t){
+      var p = Math.min((t-start)/dur,1), e = 1-Math.pow(1-p,3);
+      el.textContent = Math.round(end*e);
+      if (p<1) requestAnimationFrame(step); else el.textContent = end;
+    }
+    requestAnimationFrame(step);
+  }
+
+  var links = document.querySelectorAll('[data-sec]');
+  if ('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-sec') === en.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    HOME_IDS.forEach(function(id){ var s = document.getElementById(id); if (s) so.observe(s); });
+  }
+
+  var typed = document.getElementById('typed');
+  var fullQuery = typed.textContent;
+  if (!reduce){
+    typed.textContent = '';
+    var qi = 0;
+    setTimeout(function tick(){
+      qi++; typed.textContent = fullQuery.slice(0,qi);
+      if (qi < fullQuery.length) setTimeout(tick, 38);
+    }, 900);
+  }
+
+  var canvas = document.getElementById('bars'), ctx = canvas.getContext('2d');
+  var W=0,H=0,dpr=1,t0=performance.now(), mouse={x:-999,y:-999}, heroRun=true, looping=false;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W*dpr; canvas.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(now){
+    var t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+    var n = Math.max(24, Math.floor(W/26)), bw = W/n, pts = [];
+    for (var i=0;i<n;i++){
+      var x = i*bw + bw/2;
+      var base = 0.30 + 0.20*(Math.sin(i*.21 + t*.8)*.5+.5) + 0.10*Math.sin(i*.07 - t*.45);
+      var d = (x - mouse.x)/150;
+      var boost = Math.exp(-d*d) * (mouse.y > -500 ? .30 : 0);
+      var h = (base + boost) * H * .78;
+      var y = H - h;
+      var g = ctx.createLinearGradient(0,y,0,H);
+      var warm = (i % 7 === 3);
+      g.addColorStop(0, warm ? 'rgba(255,179,71,.55)' : 'rgba(106,165,255,.50)');
+      g.addColorStop(1, 'rgba(106,165,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - bw*.32, y, bw*.64, h);
+      ctx.fillStyle = warm ? 'rgba(255,179,71,.95)' : 'rgba(150,190,255,.9)';
+      ctx.fillRect(x - bw*.32, y, bw*.64, 2);
+      pts.push([x,y]);
+    }
+    ctx.beginPath();
+    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]-10); else ctx.lineTo(p[0],p[1]-10); });
+    ctx.strokeStyle = 'rgba(234,240,255,.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+  function loop(){
+    if (looping) return; looping = true;
+    (function f(now){
+      if (!heroRun || document.hidden || reduce){ looping = false; if (reduce) draw(now); return; }
+      draw(now); requestAnimationFrame(f);
+    })(performance.now());
+  }
+  resize(); window.addEventListener('resize', function(){ resize(); if (reduce) draw(performance.now()); });
+  document.getElementById('hero').addEventListener('pointermove', function(e){
+    var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  document.getElementById('hero').addEventListener('pointerleave', function(){ mouse.x = -999; mouse.y = -999; });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && heroRun) loop(); });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ heroRun = en[0].isIntersecting && !home.hidden; if (heroRun) loop(); }).observe(document.getElementById('hero'));
+  }
+  if (reduce) draw(performance.now());
+
+  var feat = document.getElementById('feature');
+  if (feat && !reduce && window.matchMedia('(hover:hover)').matches){
+    feat.addEventListener('pointermove', function(e){
+      var r = feat.getBoundingClientRect();
+      var px = (e.clientX - r.left)/r.width - .5, py = (e.clientY - r.top)/r.height - .5;
+      feat.style.transform = 'perspective(1200px) rotateX('+(-py*3)+'deg) rotateY('+(px*4)+'deg)';
+    });
+    feat.addEventListener('pointerleave', function(){ feat.style.transform = ''; });
+  }
+
+  var er = document.getElementById('er'), erNote = document.getElementById('er-note');
+  var NOTES = {
+    uk:{
+      account:'<b>account</b> з\'єднується з account_session за id = account_id та з email_sent за id = id_account',
+      account_session:'<b>account_session</b> зв\'язує акаунт із сесією: через ga_session_id підтягуємо дату з session і країну з session_params',
+      session:'<b>session</b> дає дату сесії, від неї рахуємо дату створення акаунта й дату відправки листа',
+      session_params:'<b>session_params</b> дає країну сесії',
+      email_sent:'<b>email_sent</b> з\'єднується з account за id_account, а з email_open та email_visit за id_message',
+      email_open:'<b>email_open</b> приєднується LEFT JOIN за id_message, щоб лишилися листи без відкриття',
+      email_visit:'<b>email_visit</b> приєднується LEFT JOIN за id_message, щоб лишилися листи без переходів'
+    },
+    en:{
+      account:'<b>account</b> joins account_session on id = account_id and email_sent on id = id_account',
+      account_session:'<b>account_session</b> links an account to a session: through ga_session_id we take the date from session and the country from session_params',
+      session:'<b>session</b> provides the session date, from which the account creation date and the email send date are calculated',
+      session_params:'<b>session_params</b> provides the session country',
+      email_sent:'<b>email_sent</b> joins account on id_account, and email_open and email_visit on id_message',
+      email_open:'<b>email_open</b> is attached with a LEFT JOIN on id_message so that unopened emails are kept',
+      email_visit:'<b>email_visit</b> is attached with a LEFT JOIN on id_message so that emails with no clicks are kept'
+    }
+  };
+  var DEF = {uk:"Наведи курсор на таблицю, щоб побачити, з чим вона з'єднується.", en:"Hover over a table to see what it joins to."};
+  er.querySelectorAll('.t').forEach(function(t){
+    function on(){
+      er.classList.add('hov');
+      var rel = (t.dataset.rel||'').split(' ');
+      er.querySelectorAll('.t').forEach(function(o){ o.classList.toggle('hit', o===t || rel.indexOf(o.dataset.name)>-1); });
+      erNote.innerHTML = NOTES[lang][t.dataset.name] || '';
+    }
+    function off(){ er.classList.remove('hov'); er.querySelectorAll('.t').forEach(function(o){o.classList.remove('hit');}); erNote.textContent = DEF[lang]; }
+    t.addEventListener('pointerenter', on); t.addEventListener('pointerleave', off);
+    t.setAttribute('tabindex','0'); t.addEventListener('focus', on); t.addEventListener('blur', off);
+  });
+
+  document.querySelectorAll('#shots .win').forEach(function(fig, i){
+    var src = SHOT_SOURCES[i];
+    if (src){
+      var img = new Image(); img.src = src; img.alt = fig.querySelector('figcaption').textContent;
+      fig.replaceChild(img, fig.querySelector('.ph'));
+    }
+  });
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('#shots img').forEach(function(im){
+    im.addEventListener('click', function(){ lbImg.src = im.src; lbImg.alt = im.alt; lb.hidden = false; });
+  });
+  lb.addEventListener('click', function(){ lb.hidden = true; });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.hidden = true; });
+  if (LOOKER_URL){
+    document.getElementById('looker-link').href = LOOKER_URL;
+    document.getElementById('looker-wrap').hidden = false;
+  }
+
+  var codeEl = document.getElementById('sql'), pre = document.getElementById('sqlpre');
+  var rawUA = codeEl.textContent, linesUA = rawUA.split('\n'), rawCur = rawUA, lineEls = [];
+  var KW = ['WITH','AS','SELECT','FROM','JOIN','LEFT','ON','GROUP','BY','WHERE','OR','AND','UNION','DISTINCT','ALL','OVER','PARTITION','ORDER','DESC','INTERVAL','DAY'];
+  var FN = ['COUNT','SUM','DATE_ADD','DENSE_RANK'];
+  var CMT = {
+    "-- 1. Метрики акаунтів: дата = дата сесії, у якій акаунт зафіксовано":"-- 1. Account metrics: date = date of the session in which the account was recorded",
+    "-- 2. Метрики листів: sent_date має тип INT64 (дні від дати сесії),":"-- 2. Email metrics: sent_date is INT64 (days since the session date),",
+    "--    тому дату відправки рахуємо через DATE_ADD":"--    so the send date is calculated with DATE_ADD",
+    "-- LEFT JOIN, щоб не втратити листи без відкриття":"-- LEFT JOIN, so emails that were never opened are kept",
+    "-- LEFT JOIN, щоб не втратити листи без переходів":"-- LEFT JOIN, so emails with no clicks are kept",
+    "-- 3. Об'єднання двох наборів":"-- 3. Combine the two sets",
+    "-- 4. Склеюємо рядки акаунтів і листів з однаковим ключем розрізів":"-- 4. Merge account rows and email rows that share the same dimension key",
+    "-- 5. Загальні підсумки по країні (віконні функції)":"-- 5. Country totals (window functions)",
+    "-- 6. Рейтинги країн (окремим CTE, бо вікно не вкладається у вікно)":"-- 6. Country rankings (separate CTE: a window function cannot be nested inside another)",
+    "-- 7. Фінальний фільтр: топ-10 за акаунтами АБО за листами":"-- 7. Final filter: top 10 by accounts OR by emails"
+  };
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function renderSql(){
+    var cur = 1, out = [], plain = [];
+    linesUA.forEach(function(line){
+      var m = line.match(/^-- (\d)\./); if (m) cur = parseInt(m[1],10);
+      var ci = line.indexOf('--'), code = ci > -1 ? line.slice(0,ci) : line, com = ci > -1 ? line.slice(ci) : '';
+      if (lang === 'en' && com && CMT[com]) com = CMT[com];
+      plain.push(code + com);
+      var h = esc(code).replace(/(`[^`]*`)|\b([A-Za-z_]+)\b|\b(\d+)\b/g, function(mm, tick, word, num){
+        if (tick) return '<span class="s">'+tick+'</span>';
+        if (num) return '<span class="n">'+num+'</span>';
+        if (word){ var up = word.toUpperCase();
+          if (word===up && FN.indexOf(up)>-1) return '<span class="f">'+word+'</span>';
+          if (word===up && KW.indexOf(up)>-1) return '<span class="k">'+word+'</span>'; }
+        return mm;
+      });
+      out.push('<span class="l" data-s="'+cur+'">'+((h + (com ? '<span class="c">'+esc(com)+'</span>' : '')) || ' ')+'</span>');
+    });
+    codeEl.innerHTML = out.join('');
+    rawCur = plain.join('\n');
+    lineEls = pre.querySelectorAll('.l');
+  }
+  renderSql();
+
+  var STEPS = [
+    {id:'account_metrics',
+     uk:{t:'Метрики акаунтів', x:'Рахує унікальні акаунти в розрізі дати, країни й параметрів акаунта. Метрики листів тут нулі, щоб структура колонок збігалася з другим набором.'},
+     en:{t:'Account metrics', x:'Counts unique accounts by date, country and account parameters. The email metrics are zeros here so that the column structure matches the second set.'}},
+    {id:'email_metrics',
+     uk:{t:'Метрики листів', x:'Рахує відправлені, відкриті листи та переходи. Дату відправки обчислено від дати сесії через DATE_ADD, а відкриття й переходи приєднано LEFT JOIN, щоб не втратити листи без реакції.'},
+     en:{t:'Email metrics', x:'Counts sent emails, opens and clicks. The send date is calculated from the session date with DATE_ADD, and opens and clicks are attached with LEFT JOIN so that emails with no reaction are not lost.'}},
+    {id:'combined',
+     uk:{t:'Об\'єднання', x:'UNION об\'єднує два набори. Акаунти й листи рахуються окремо, бо в них різна логіка дати, а тут вони зводяться в одну таблицю.'},
+     en:{t:'Combine', x:'UNION combines the two sets. Accounts and emails are counted separately because their dates follow different logic, and here they are brought together into one table.'}},
+    {id:'final_groups',
+     uk:{t:'Повторна агрегація', x:'Після об\'єднання для однієї комбінації розрізів є два рядки: з акаунтами й з листами. GROUP BY із SUM зводить їх в один.'},
+     en:{t:'Re-aggregation', x:'After the union, each combination of dimensions has two rows: one with accounts and one with emails. GROUP BY with SUM merges them into one.'}},
+    {id:'country_totals',
+     uk:{t:'Підсумки по країні', x:'Віконна функція SUM OVER (PARTITION BY country) додає до кожного рядка загальну кількість акаунтів і листів по країні.'},
+     en:{t:'Country totals', x:'The window function SUM OVER (PARTITION BY country) adds the country\'s total accounts and emails to every row.'}},
+    {id:'ranked',
+     uk:{t:'Рейтинги', x:'DENSE_RANK нумерує країни без пропусків при однакових значеннях. Рейтинги винесено в окремий CTE, бо вікно не вкладається у вікно.'},
+     en:{t:'Rankings', x:'DENSE_RANK numbers the countries without gaps when values tie. The rankings live in a separate CTE because a window function cannot be nested inside another window function.'}},
+    {id:'SELECT',
+     uk:{t:'Фінальний фільтр', x:'Залишає рядки, де хоча б один із двох рангів не більший за 10. Через умову «або» країна може мати ранг 11 в одному з рейтингів і все одно лишитися у вибірці.'},
+     en:{t:'Final filter', x:'Keeps the rows where at least one of the two ranks is 10 or lower. Because of the OR condition, a country can rank 11 in one ranking and still stay in the result.'}}
+  ];
+  var LBL = {
+    step:{uk:'КРОК ', en:'STEP '},
+    whole:{uk:'Весь запит', en:'Whole query'},
+    hint:{uk:'Обери крок над кодом, і я підсвічу відповідні рядки та поясню, що там відбувається.', en:'Pick a step above the code to highlight the matching lines and see what happens there.'},
+    stepOf:{uk:function(n,t){return 'Крок '+n+' / '+t;}, en:function(n,t){return 'Step '+n+' / '+t;}},
+    copy:{uk:'Копіювати', en:'Copy'},
+    copied:{uk:'Скопійовано', en:'Copied'},
+    manual:{uk:'Виділіть код і натисніть Ctrl+C', en:'Select the code and press Ctrl+C'}
+  };
+  var flow = document.getElementById('flow'), exStep = document.getElementById('ex-step'), exTitle = document.getElementById('ex-title'), exText = document.getElementById('ex-text');
+  var curStep = 0;
+  STEPS.forEach(function(st, i){
+    if (i>0){ var l = document.createElement('div'); l.className = 'link'; l.setAttribute('aria-hidden','true'); flow.appendChild(l); }
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'node'; b.setAttribute('role','tab'); b.dataset.step = i+1;
+    b.innerHTML = '<small></small><b>'+st.id+'</b>';
+    b.addEventListener('click', function(){ select(i+1); });
+    flow.appendChild(b);
+  });
+  function flowLabels(){ flow.querySelectorAll('.node').forEach(function(nd){ nd.querySelector('small').textContent = LBL.step[lang] + nd.dataset.step; }); }
+  function select(n, keepScroll){
+    curStep = n;
+    flow.querySelectorAll('.node').forEach(function(nd){ var on = parseInt(nd.dataset.step,10) === n; nd.classList.toggle('on', on); nd.setAttribute('aria-selected', on); });
+    if (!n){
+      pre.classList.remove('focus'); lineEls.forEach(function(l){ l.classList.remove('act'); });
+      exStep.textContent = LBL.whole[lang]; exTitle.textContent = 'email_analytics.sql'; exText.textContent = LBL.hint[lang];
+      return;
+    }
+    var first = null;
+    lineEls.forEach(function(l){ var a = parseInt(l.dataset.s,10) === n; l.classList.toggle('act', a); if (a && !first) first = l; });
+    pre.classList.add('focus');
+    exStep.textContent = LBL.stepOf[lang](n, STEPS.length); exTitle.textContent = STEPS[n-1].id; exText.textContent = STEPS[n-1][lang].x;
+    if (first && !keepScroll){
+      var top = first.getBoundingClientRect().top - pre.getBoundingClientRect().top + pre.scrollTop;
+      pre.scrollTo({top: Math.max(0, top - 24), behavior: reduce ? 'auto' : 'smooth'});
+    }
+  }
+  document.getElementById('ex-all').addEventListener('click', function(){ select(0); pre.scrollTop = 0; });
+  flowLabels();
+
+  var btn = document.getElementById('copy-btn');
+  btn.addEventListener('click', function(){
+    function done(ok){ btn.textContent = ok ? LBL.copied[lang] : LBL.manual[lang]; setTimeout(function(){ btn.textContent = LBL.copy[lang]; }, 2200); }
+    function fallback(){ try{ var r = document.createRange(); r.selectNodeContents(codeEl); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done(document.execCommand && document.execCommand('copy')); }catch(e){ done(false); } }
+    try { navigator.clipboard.writeText(rawCur).then(function(){ done(true); }, fallback); } catch(e){ fallback(); }
+  });
+
+  var EN = {
+    "Про мене":"About me","Навички":"Skills","Освіта":"Education","Проєкти":"Projects","Контакти":"Contact",
+    "М":"M","ЦІВКА":"TSIVKA",
+    "Портфоліо аналітика даних":"Data analyst portfolio",
+    "Перетворюю сирі дані на зрозумілі таблиці та візуалізації. SQL, BigQuery, Looker Studio, Tableau.":"I turn raw data into clear tables and visualizations. SQL, BigQuery, Looker Studio, Tableau.",
+    "Дивитися проєкти":"View projects","Зв'язатися":"Get in touch",
+    "поле":"field","значення":"value","Хмельницький, Україна":"Khmelnytskyi, Ukraine","● віддалена робота":"● remote work",
+    "Хто я":"Who I am",
+    "Починаючий аналітик даних, студент спеціальності «Прикладна інформатика». Системно опановую повний цикл роботи з даними: від написання SQL-запитів у BigQuery до побудови інтерактивних дашбордів у Tableau та Looker Studio.":"Aspiring data analyst studying Applied Informatics. I am working through the full data workflow, from writing SQL queries in BigQuery to building interactive dashboards in Tableau and Looker Studio.",
+    "Упевнено працюю з JOIN, підзапитами, CTE та віконними функціями, користуюся Python і Google Sheets. Шукаю стартову позицію junior-аналітика даних, бажано у віддаленому форматі в міжнародній команді.":"I work confidently with JOINs, subqueries, CTEs and window functions, and I use Python and Google Sheets. I am looking for an entry-level junior data analyst role, preferably remote in an international team.",
+    "балів на НМТ з математики":"points on the national math exam (NMT)",
+    "мови: українська, англійська, словацька":"languages: Ukrainian, English, Slovak",
+    "рік завершення бакалаврату":"year the bachelor's degree is completed",
+    "підзапити":"subqueries","тимчасові таблиці":"temp tables",
+    "Віконні функції (ROW_NUMBER, RANK, LAG, LEAD), функції дати й часу та роботи з рядками, вкладені поля, оптимізація запитів.":"Window functions (ROW_NUMBER, RANK, LAG, LEAD), date, time and string functions, nested fields, query optimization.",
+    "Візуалізація":"Visualization",
+    "Розрахункові поля, аналітичні дашборди, звіти на основі даних із BigQuery.":"Calculated fields, analytical dashboards and reports built on BigQuery data.",
+    "зведені таблиці":"pivot tables",
+    "Формули, діаграми, очищення й обробка даних, імпорт та експорт.":"Formulas, charts, data cleaning and processing, import and export.",
+    "списки":"lists","словники":"dictionaries","множини":"sets","функції":"functions",
+    "Змінні й типи даних, рядки, кортежі, цикли, модулі.":"Variables and data types, strings, tuples, loops, modules.",
+    "Бази даних · Інструменти":"Databases · Tools",
+    "реляційні БД":"relational DBs","нереляційні БД":"non-relational DBs","нормалізація":"normalization",
+    "Освіта та мови":"Education and languages","Навчання":"Studies",
+    "Технічний університет у Кошицях":"Technical University of Košice",
+    "Бакалавр, прикладна інформатика. Вища та дискретна математика, програмування, алгоритми та структури даних, ООП, бази даних, теорія ймовірностей і математична статистика, операційні системи, комп'ютерні мережі.":"Bachelor's degree in Applied Informatics. Higher and discrete mathematics, programming, algorithms and data structures, OOP, databases, probability theory and mathematical statistics, operating systems, computer networks.",
+    "Мови":"Languages","Українська":"Ukrainian","рідна":"native","Англійська":"English","B2 · вище середнього":"B2 · upper intermediate","Словацька":"Slovak",
+    "Аналіз email-розсилок по країнах":"Email campaign analysis by country",
+    "Один SQL-запит збирає набір даних про створення акаунтів і активність по листах (відправлення, відкриття, переходи) у розрізі країн, інтервалу відправлення, верифікації та статусу підписки. Поверх нього побудовано звіт у Looker Studio.":"A single SQL query builds a dataset on account creation and email activity (sent, opened, clicked) broken down by country, send interval, verification and subscription status. A Looker Studio report is built on top of it.",
+    "віконні функції":"window functions","Детальніше":"Learn more",
+    "топ країн · ілюстрація":"top countries · illustration",
+    "Далі":"Next","· дашборди в Tableau та аналіз даних у Google Sheets":"· Tableau dashboards and data analysis in Google Sheets","з'являться, коли будуть готові":"coming when they are ready",
+    "05 / 05 · Контакти":"05 / 05 · Contact",
+    "Давайте працювати":"Let's work","разом":"together","Телефон":"Phone",
+    "© Микола Цівка":"© Mykola Tsivka","Junior Data Analyst · Хмельницький, Україна":"Junior Data Analyst · Khmelnytskyi, Ukraine",
+    "← до проєктів":"← back to projects",
+    "Підсумковий проєкт · SQL Advanced":"Final project · SQL Advanced",
+    "Один SQL-запит у BigQuery збирає набір даних про створення акаунтів і активність по листах. На його основі побудовано звіт у Looker Studio, що показує ключові ринки та динаміку відправлень.":"A single BigQuery SQL query builds a dataset on account creation and email activity. A Looker Studio report built on it shows the key markets and how sending changes over time.",
+    "Інструменти":"Tools","Таблиць у запиті":"Tables in the query","Результат":"Result","1 набір даних + звіт":"1 dataset + report",
+    "Задача":"The task","Що потрібно було зробити":"What had to be done",
+    "Зібрати дані, які дозволяють аналізувати динаміку створення акаунтів і активність користувачів за листами, порівнювати країни, визначати ключові ринки та сегментувати користувачів за параметрами акаунта.":"Build a dataset that makes it possible to analyze account creation over time and user activity in emails, compare countries, identify key markets and segment users by account parameters.",
+    "Навіщо це бізнесу":"Why it matters to the business",
+    "побачити, у яких країнах найбільше нових акаунтів і листів;":"see which countries have the most new accounts and emails;",
+    "порівняти, як відкривають листи й переходять по них різні сегменти;":"compare how different segments open emails and click through;",
+    "відстежувати, як змінюється обсяг розсилок у часі.":"track how email volume changes over time.",
+    "Розрізи (групування)":"Dimensions (grouping)",
+    "Для акаунтів дата означає дату створення, для листів дату відправки.":"For accounts the date is the creation date; for emails it is the send date.",
+    "Метрики":"Metrics",
+    "У результаті лишаються країни з рангом до 10 за акаунтами або за листами.":"The result keeps the countries ranked in the top 10 by accounts or by emails.",
+    "Дані":"Data",
+    "date, дата сесії":"date, session date","country, країна сесії":"country, session country",
+    "id_message, відкриті листи":"id_message, opened emails","id_message, переходи по листах":"id_message, email clicks",
+    "Looker Studio · сторінка 1":"Looker Studio · page 1","Looker Studio · сторінка 2":"Looker Studio · page 2",
+    "Значення по країнах":"Values by country",
+    "account_cnt · total_country_sent_cnt · два рейтинги":"account_cnt · total_country_sent_cnt · two rankings",
+    "Загальні значення в розрізі країн: кількість акаунтів, листів і два рейтинги.":"Totals by country: number of accounts, number of emails and two rankings.",
+    "Динаміка по даті":"Trend over time","sent_msg, графік часових рядів":"sent_msg, time-series chart",
+    "Динаміка відправлених листів по даті: пік приблизно 5,4 тис. листів у середині грудня 2020 року, далі спад до лютого 2021.":"Trend of sent emails by date: a peak of roughly 5.4k emails in mid-December 2020, then a decline through February 2021.",
+    "Відкрити звіт у Looker Studio ↗":"Open the report in Looker Studio ↗",
+    "Розбір запиту":"Query walkthrough","Показати весь код":"Show full code",
+    "Основна навігація":"Main navigation","Кроки запиту":"Query steps",
+    "Коротка інформація у вигляді SQL-запиту":"Short profile written as a SQL query"
+  };
+  var SKIP = '#ex-step,#ex-title,#ex-text,#er-note,#copy-btn,h1.name,#flow,#sqlpre,#typed,script,style';
+  var tnodes = [];
+  (function(){
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())){
+      var par = n.parentNode;
+      if (!par || (par.closest && par.closest(SKIP))) continue;
+      if (n.nodeValue.trim()) tnodes.push({n:n, ua:n.nodeValue});
+    }
+  })();
+  var attrEls = [].slice.call(document.querySelectorAll('[aria-label]')).filter(function(e){ return !e.matches('h1.name'); }).map(function(e){ return {e:e, ua:e.getAttribute('aria-label')}; });
+  function applyStatic(){
+    tnodes.forEach(function(it){
+      var t = it.ua.trim(), en = EN[t];
+      it.n.nodeValue = (lang === 'en' && en !== undefined) ? it.ua.replace(t, function(){ return en; }) : it.ua;
+    });
+    attrEls.forEach(function(a){ var en = EN[a.ua]; a.e.setAttribute('aria-label', (lang === 'en' && en !== undefined) ? en : a.ua); });
+  }
+  var sw = document.querySelectorAll('.lang-sw button');
+  function setLang(l){
+    lang = l;
+    try { localStorage.setItem('lang', l); } catch(e){}
+    document.documentElement.lang = (l === 'en') ? 'en' : 'uk';
+    applyStatic(); buildName(); renderSql(); flowLabels(); select(curStep, true);
+    btn.textContent = LBL.copy[lang]; erNote.textContent = DEF[lang]; updateTitle();
+    document.querySelectorAll('#shots img').forEach(function(im){ im.alt = im.closest('figure').querySelector('figcaption').textContent; });
+    sw.forEach(function(b){ var on = b.dataset.lang === l; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  sw.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
+
+  window.addEventListener('hashchange', route);
+  setLang(lang); route(); initReveal(); onScroll();
+})();
+</script>
+</body>
+</html>
