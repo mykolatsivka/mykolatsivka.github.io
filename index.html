@@ -649,11 +649,13 @@ WHERE rank_total_country_account_cnt &lt;= 10
   var HOME_IDS = ['about','skills','education','projects','contacts'];
 
   var lang = 'uk';
+  var qp = /[?&]lang=(en|uk)\b/i.exec(location.search);
   try {
     var saved = localStorage.getItem('lang');
     if (saved === 'en' || saved === 'uk') lang = saved;
     else if (!/^uk/i.test(navigator.language || '')) lang = 'en';
   } catch(e){ if (!/^uk/i.test(navigator.language || '')) lang = 'en'; }
+  if (qp) lang = qp[1].toLowerCase();
   var NAME = {uk:'Микола Цівка', en:'Mykola Tsivka'};
   var TITLES = {
     home:{uk:'Микола Цівка — Junior Data Analyst', en:'Mykola Tsivka — Junior Data Analyst'},
