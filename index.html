@@ -34,7 +34,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 body::before{ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(520px circle at var(--mx) var(--my),rgba(106,165,255,.10),transparent 60%);
 }
@@ -49,10 +49,10 @@ main,footer,.top{position:relative;z-index:2}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--warm))}
+.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);pointer-events:none;background:linear-gradient(90deg,var(--accent),var(--warm))}
 
 .top{position:fixed;top:14px;left:0;right:0;z-index:40;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
-.pill{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(10,17,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:100%}
+.pill{position:relative;overflow:hidden;pointer-events:auto;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(10,17,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-width:100%}
 .brand{font:700 13px var(--display);letter-spacing:.04em;text-decoration:none;color:var(--ink);margin-right:10px;white-space:nowrap}
 .brand i{color:var(--warm);font-style:normal}
 .pill ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
@@ -278,7 +278,6 @@ pre.sql.focus .l.act{opacity:1;background:rgba(106,165,255,.09)}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
 
 <header class="top">
   <div class="pill">
@@ -293,6 +292,7 @@ pre.sql.focus .l.act{opacity:1;background:rgba(106,165,255,.09)}
       </ul>
     </nav>
     <div class="lang-sw" role="group" aria-label="Мова / Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <div class="progress" id="progress"></div>
   </div>
 </header>
 
