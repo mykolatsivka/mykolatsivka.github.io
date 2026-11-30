@@ -254,8 +254,51 @@ pre.sql.focus .l{opacity:.28}
 pre.sql.focus .l.act{opacity:1;background:rgba(106,165,255,.09)}
 .k{color:var(--kw);font-weight:500}.f{color:var(--fn)}.s{color:var(--str)}.c{color:var(--cm);font-style:italic}.n{color:var(--num)}
 
+.feature+.feature{margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;transition:border-color .3s,background .3s}
+.kpi:hover{border-color:rgba(106,165,255,.5);background:var(--panel-strong)}
+.kpi:first-child{background:linear-gradient(135deg,rgba(106,165,255,.16),rgba(255,179,71,.07))}
+.kpi b{display:block;font:700 clamp(22px,2.7vw,32px)/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.45}
+.explorer .win{min-width:0}
+.chart-body{padding:22px;min-height:470px}
+.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ctab{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font:500 13px var(--body);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.ctab:hover{color:var(--ink);border-color:var(--accent)}
+.ctab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cnote{font:400 12.5px var(--mono);color:var(--muted);margin:0 0 14px;letter-spacing:.04em}
+.hb{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(84px,auto);gap:12px;align-items:center;padding:5px 0;font:400 13px var(--mono)}
+.hb .hl{color:#c3cfeb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{height:14px;border-radius:7px;background:rgba(255,255,255,.05);overflow:hidden;display:block}
+.hb .fl{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,rgba(106,165,255,.3),var(--accent));transition:width 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*40ms)}
+.hb.w .fl{background:linear-gradient(90deg,rgba(255,179,71,.28),var(--warm))}
+.hb.m .fl{background:linear-gradient(90deg,rgba(140,154,185,.25),#8c9ab9)}
+.hb .v{text-align:right;color:var(--ink);white-space:nowrap}
+.hb .v i{font-style:normal;display:inline-block;min-width:20px;text-align:center;margin-right:8px;padding:0 6px;border-radius:6px;font-size:11.5px;background:rgba(255,255,255,.06);color:var(--muted)}
+.hb.a .v i{background:rgba(106,165,255,.2);color:var(--accent)}
+.hb.w .v i{background:rgba(255,179,71,.18);color:var(--warm)}
+.vc{display:flex;align-items:flex-end;gap:10px;padding-top:28px}
+.vc .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.vc .bars{display:flex;align-items:flex-end;justify-content:center;gap:4px;width:100%;height:250px}
+.vc .bar{flex:1;max-width:46px;height:0;border-radius:7px 7px 0 0;background:linear-gradient(180deg,var(--accent),rgba(106,165,255,.1));transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative}
+.vc .bar.w{background:linear-gradient(180deg,var(--warm),rgba(255,179,71,.1))}
+.vc .bar.dim{opacity:.5}
+.vc .bar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:4px;font:500 11.5px var(--mono);color:var(--ink);white-space:nowrap}
+.vc .x{margin-top:10px;font:500 12px var(--mono);color:var(--muted)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 6px;font:500 12.5px var(--mono);color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:var(--accent)}
+.legend i.w{background:var(--warm)}
+.legend i.m{background:#8c9ab9}
+.callout{margin-top:22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:18px;padding:18px 22px}
+.callout b{font:700 clamp(30px,4vw,44px)/1 var(--display);color:var(--warm);letter-spacing:-.03em}
+.callout span{color:#c3cfeb;font-size:15.5px;max-width:42ch}
+.kv.two-c{grid-template-columns:repeat(2,1fr);margin-top:22px}
 [hidden]{display:none!important}
 @media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:first-child{grid-column:span 2}
+  .chart-body{min-height:0}
   .hero-grid{grid-template-columns:1fr}
   .c-about,.c-num,.s-sql,.s-vis,.s-sheets,.s-py,.s-db{grid-column:span 12}
   .edu-grid,.feature,.two,.explorer{grid-template-columns:1fr}
@@ -424,6 +467,19 @@ FROM mykola;</span><span class="caret"></span></pre>
           <div class="b" style="--h:86%;--k:0"></div><div class="b" style="--h:68%;--k:1"></div><div class="b" style="--h:57%;--k:2"></div><div class="b" style="--h:44%;--k:3"></div><div class="b" style="--h:38%;--k:4"></div><div class="b" style="--h:31%;--k:5"></div><div class="b" style="--h:24%;--k:6"></div><div class="b" style="--h:18%;--k:7"></div>
         </div>
       </article>
+      <article class="feature rv" style="--d:80ms">
+        <div class="txt">
+          <div class="eyebrow">Google Sheets · ABC-аналіз</div>
+          <h3>Аналіз продажів: категорії, регіони, канали</h3>
+          <p>Аналіз 1 246 замовлень із 45 країн за 2010–2017 роки: що приносить прибуток, як змінюються продажі та чи залежить результат від швидкості відправки. Підсумок: ключові метрики, динаміка й ABC-аналіз із висновками для бізнесу.</p>
+          <div class="chips"><span class="chip">Google Sheets</span><span class="chip">ABC-аналіз</span><span class="chip">кореляція</span><span class="chip">дашборд</span></div>
+          <a class="btn primary" href="#project-sales-analytics">Детальніше <span class="arr">→</span></a>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <span class="rank">прибуток за категоріями</span>
+          <div class="b" style="--h:86%;--k:0"></div><div class="b" style="--h:72%;--k:1"></div><div class="b" style="--h:68%;--k:2"></div><div class="b" style="--h:50%;--k:3"></div><div class="b" style="--h:42%;--k:4"></div><div class="b" style="--h:40%;--k:5"></div><div class="b" style="--h:33%;--k:6"></div><div class="b" style="--h:27%;--k:7"></div>
+        </div>
+      </article>
     </section>
 
     <section id="contacts" class="cta" style="padding-bottom:0">
@@ -485,7 +541,7 @@ FROM mykola;</span><span class="caret"></span></pre>
 
     <section>
       <div class="sec-head"><h2>Дані</h2><span class="idx">02</span></div>
-      <div class="er" id="er">
+      <div class="er" id="er" data-note="er-note">
         <div class="t" data-name="account" data-rel="account_session email_sent"><code>account</code><p>id, send_interval, is_verified, is_unsubscribed</p></div>
         <div class="t" data-name="account_session" data-rel="account session session_params"><code>account_session</code><p>account_id, ga_session_id</p></div>
         <div class="t" data-name="session" data-rel="account_session"><code>session</code><p>date, дата сесії</p></div>
@@ -626,6 +682,114 @@ WHERE rank_total_country_account_cnt &lt;= 10
   </div>
 </main>
 
+<main id="view-project2" hidden>
+  <div class="wrap">
+    <a class="back" href="#projects">← до проєктів</a>
+    <div class="p-head">
+      <div class="eyebrow">Підсумковий проєкт · Google Sheets</div>
+      <h1>Аналіз продажів</h1>
+      <p class="lead">Аналіз 1 246 замовлень із 45 країн за 2010 – липень 2017 року в Google Sheets: які категорії, регіони й канали приносять прибуток, як змінюються продажі в часі та чи впливає швидкість відправки на результат.</p>
+      <div class="chips"><span class="chip">Google Sheets</span><span class="chip">ABC-аналіз</span><span class="chip">кореляція</span><span class="chip">дашборд</span></div>
+      <div class="kv">
+        <div><small>Інструмент</small><b>Google Sheets</b></div>
+        <div><small>Замовлень</small><b>1 246</b></div>
+        <div><small>Країн</small><b>45</b></div>
+        <div><small>Період</small><b>2010 – липень 2017</b></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head"><h2>Задача</h2><span class="idx">01</span></div>
+      <div class="two">
+        <div class="box">
+          <h3>Що потрібно було зробити</h3>
+          <p>Зібрати замовлення, довідник товарів і довідник країн в одну модель і з'ясувати, що саме приносить прибуток: які категорії, країни й канали продажів, як змінюється виручка в часі та чи залежить прибуток від швидкості відправки.</p>
+        </div>
+        <div class="box">
+          <h3>Навіщо це бізнесу</h3>
+          <ul>
+            <li>побачити, які категорії дають прибуток, а які лише оборот;</li>
+            <li>знайти найсильніші регіони та порівняти онлайн з офлайном;</li>
+            <li>зрозуміти, де закупівлі й ціни варто переглянути.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Розрізи (групування)</h3>
+          <div class="chips"><span class="chip">category</span><span class="chip">country</span><span class="chip">region</span><span class="chip">sub-region</span><span class="chip">sales channel</span><span class="chip">year</span><span class="chip">weekday</span><span class="chip">ship interval</span></div>
+          <p style="margin-top:12px;font-size:15px">Категорія, країна й регіон підтягуються до замовлень із довідників products і countries.</p>
+        </div>
+        <div class="box">
+          <h3>Метрики</h3>
+          <div class="chips"><span class="chip">orders</span><span class="chip">units sold</span><span class="chip">revenue</span><span class="chip">cost</span><span class="chip">profit</span><span class="chip">profit margin</span><span class="chip">avg ship days</span></div>
+          <p style="margin-top:12px;font-size:15px">Маржа прибутку — це прибуток, поділений на виручку.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Дані</h2><span class="idx">02</span></div>
+      <div class="er" id="er2" data-note="er2-note">
+        <div class="t" data-name="events" data-rel="products countries calculated"><code>events</code><p>1 246 замовлень: дати, канал, кількість, ціна, собівартість</p></div>
+        <div class="t" data-name="products" data-rel="events"><code>products</code><p>id товару та його категорія, 12 категорій</p></div>
+        <div class="t" data-name="countries" data-rel="events"><code>countries</code><p>код країни, країна, регіон і субрегіон</p></div>
+        <div class="t" data-name="calculated" data-rel="events"><code>calculated</code><p>рік, день тижня, днів до відправки та інтервал</p></div>
+      </div>
+      <p class="er-note" id="er2-note">Наведи курсор на таблицю, щоб побачити, з чим вона з'єднується.</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Ключові метрики</h2><span class="idx">03</span></div>
+      <div class="kpis">
+        <div class="kpi rv"><b>$1,60 млрд</b><span>Виручка</span></div>
+        <div class="kpi rv" style="--d:60ms"><b>$473,7 млн</b><span>Прибуток</span></div>
+        <div class="kpi rv" style="--d:120ms"><b>29,6%</b><span>Маржа прибутку</span></div>
+        <div class="kpi rv" style="--d:180ms"><b>1 246</b><span>Замовлень</span></div>
+        <div class="kpi rv" style="--d:240ms"><b>24,9 дня</b><span>Середній час до відправки</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Розбір аналізу</h2><span class="idx">04</span></div>
+      <div class="flow" id="flow2" role="tablist" aria-label="Кроки аналізу"></div>
+      <div class="explorer">
+        <div class="explain" id="explain2">
+          <small id="ex2-step"></small>
+          <h3 id="ex2-title"></h3>
+          <p id="ex2-text"></p>
+        </div>
+        <figure class="win" style="margin:0">
+          <div class="win-bar"><i></i><i></i><i></i><span id="ch-title"></span></div>
+          <div class="chart-body" id="chart2"></div>
+        </figure>
+      </div>
+      <p class="looker" id="sheet-wrap" hidden><a class="btn primary" id="sheet-link" href="#" target="_blank" rel="noopener">Відкрити таблицю в Google Sheets ↗</a></p>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Висновки для бізнесу</h2><span class="idx">05</span></div>
+      <div class="two">
+        <div class="box">
+          <h3>01 · Асортимент</h3>
+          <p>Зосередити асортимент і закупівлі на класі A, а для класу C переглянути ціни або прибрати позиції.</p>
+        </div>
+        <div class="box">
+          <h3>02 · Маржа</h3>
+          <p>Переглянути закупівельні ціни на Meat і Office Supplies, щоб підняти маржу.</p>
+        </div>
+        <div class="box">
+          <h3>03 · Ринки</h3>
+          <p>Розширювати присутність поза Європою: частка прибутку там мала.</p>
+        </div>
+        <div class="box">
+          <h3>04 · Динаміка</h3>
+          <p>Пояснити спад після 2012 року: перевірити ціни, асортимент і втрату клієнтів.</p>
+        </div>
+      </div>
+    </section>
+    <div style="height:96px"></div>
+  </div>
+</main>
+
 <div class="lightbox" id="lb" hidden role="dialog" aria-label="Image preview"><img alt=""></div>
 
 <footer>
@@ -641,11 +805,14 @@ WHERE rank_total_country_account_cnt &lt;= 10
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var LOOKER_URL = "";
+  var SHEET_URL = "";
   var SHOT_SOURCES = ["shots/report-1.png", "shots/report-2.png"];
 
   var home = document.getElementById('view-home');
-  var project = document.getElementById('view-project');
-  var PROJECT_HASH = 'project-email-analytics';
+  var PAGES = {'project-email-analytics':'view-project','project-sales-analytics':'view-project2'};
+  var pageEls = {};
+  Object.keys(PAGES).forEach(function(k){ pageEls[k] = document.getElementById(PAGES[k]); });
+  function curPage(){ for (var k in pageEls){ if (!pageEls[k].hidden) return k; } return null; }
   var HOME_IDS = ['about','skills','education','projects','contacts'];
 
   var lang = 'uk';
@@ -659,9 +826,10 @@ WHERE rank_total_country_account_cnt &lt;= 10
   var NAME = {uk:'Микола Цівка', en:'Mykola Tsivka'};
   var TITLES = {
     home:{uk:'Микола Цівка — Junior Data Analyst', en:'Mykola Tsivka — Junior Data Analyst'},
-    project:{uk:'Аналіз email-розсилок — Микола Цівка', en:'Email campaign analysis — Mykola Tsivka'}
+    'project-email-analytics':{uk:'Аналіз email-розсилок — Микола Цівка', en:'Email campaign analysis — Mykola Tsivka'},
+    'project-sales-analytics':{uk:'Аналіз продажів — Микола Цівка', en:'Sales analysis — Mykola Tsivka'}
   };
-  function updateTitle(){ document.title = (project.hidden ? TITLES.home : TITLES.project)[lang]; }
+  function updateTitle(){ document.title = TITLES[curPage() || 'home'][lang]; }
 
   var nameH1 = document.querySelector('h1.name'), nameLn = nameH1.querySelector('.ln');
   function buildName(){
@@ -680,13 +848,16 @@ WHERE rank_total_country_account_cnt &lt;= 10
   function route(){
     var h = (location.hash || '').replace('#','');
     var target;
-    if (h === PROJECT_HASH){
-      home.hidden = true; project.hidden = false; target = project;
+    if (PAGES[h]){
+      home.hidden = true;
+      Object.keys(pageEls).forEach(function(k){ pageEls[k].hidden = (k !== h); });
+      target = pageEls[h];
       window.scrollTo(0,0);
       updateTitle();
     } else {
       var wasHidden = home.hidden;
-      project.hidden = true; home.hidden = false; target = home;
+      Object.keys(pageEls).forEach(function(k){ pageEls[k].hidden = true; });
+      home.hidden = false; target = home;
       updateTitle();
       if (HOME_IDS.indexOf(h) > -1){
         var el = document.getElementById(h);
@@ -712,7 +883,7 @@ WHERE rank_total_country_account_cnt &lt;= 10
 
   var io, counted = {};
   function initReveal(){
-    var items = document.querySelectorAll('.rv:not(.in), #viz:not(.in)');
+    var items = document.querySelectorAll('.rv:not(.in), .viz:not(.in)');
     if (!('IntersectionObserver' in window)){ items.forEach(function(n){n.classList.add('in');}); return; }
     if (io) io.disconnect();
     io = new IntersectionObserver(function(entries){
@@ -812,17 +983,17 @@ WHERE rank_total_country_account_cnt &lt;= 10
   }
   if (reduce) draw(performance.now());
 
-  var feat = document.getElementById('feature');
-  if (feat && !reduce && window.matchMedia('(hover:hover)').matches){
-    feat.addEventListener('pointermove', function(e){
-      var r = feat.getBoundingClientRect();
-      var px = (e.clientX - r.left)/r.width - .5, py = (e.clientY - r.top)/r.height - .5;
-      feat.style.transform = 'perspective(1200px) rotateX('+(-py*3)+'deg) rotateY('+(px*4)+'deg)';
+  if (!reduce && window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.feature').forEach(function(feat){
+      feat.addEventListener('pointermove', function(e){
+        var r = feat.getBoundingClientRect();
+        var px = (e.clientX - r.left)/r.width - .5, py = (e.clientY - r.top)/r.height - .5;
+        feat.style.transform = 'perspective(1200px) rotateX('+(-py*3)+'deg) rotateY('+(px*4)+'deg)';
+      });
+      feat.addEventListener('pointerleave', function(){ feat.style.transform = ''; });
     });
-    feat.addEventListener('pointerleave', function(){ feat.style.transform = ''; });
   }
 
-  var er = document.getElementById('er'), erNote = document.getElementById('er-note');
   var NOTES = {
     uk:{
       account:'<b>account</b> з\'єднується з account_session за id = account_id та з email_sent за id = id_account',
@@ -831,7 +1002,11 @@ WHERE rank_total_country_account_cnt &lt;= 10
       session_params:'<b>session_params</b> дає країну сесії',
       email_sent:'<b>email_sent</b> з\'єднується з account за id_account, а з email_open та email_visit за id_message',
       email_open:'<b>email_open</b> приєднується LEFT JOIN за id_message, щоб лишилися листи без відкриття',
-      email_visit:'<b>email_visit</b> приєднується LEFT JOIN за id_message, щоб лишилися листи без переходів'
+      email_visit:'<b>email_visit</b> приєднується LEFT JOIN за id_message, щоб лишилися листи без переходів',
+      events:'<b>events</b> з\'єднується з products за Product ID = id та з countries за Country Code = alpha-3',
+      products:'<b>products</b> дає категорію товару за Product ID',
+      countries:'<b>countries</b> дає країну, регіон і субрегіон за кодом країни',
+      calculated:'<b>calculated</b> розраховано з дат замовлення й відправки: рік, день тижня, кількість днів до відправки та інтервал'
     },
     en:{
       account:'<b>account</b> joins account_session on id = account_id and email_sent on id = id_account',
@@ -840,10 +1015,17 @@ WHERE rank_total_country_account_cnt &lt;= 10
       session_params:'<b>session_params</b> provides the session country',
       email_sent:'<b>email_sent</b> joins account on id_account, and email_open and email_visit on id_message',
       email_open:'<b>email_open</b> is attached with a LEFT JOIN on id_message so that unopened emails are kept',
-      email_visit:'<b>email_visit</b> is attached with a LEFT JOIN on id_message so that emails with no clicks are kept'
+      email_visit:'<b>email_visit</b> is attached with a LEFT JOIN on id_message so that emails with no clicks are kept',
+      events:'<b>events</b> joins products on Product ID = id and countries on Country Code = alpha-3',
+      products:'<b>products</b> provides the product category by Product ID',
+      countries:'<b>countries</b> provides the country, region and sub-region by country code',
+      calculated:'<b>calculated</b> is derived from the order and ship dates: year, weekday, days to shipment and interval'
     }
   };
   var DEF = {uk:"Наведи курсор на таблицю, щоб побачити, з чим вона з'єднується.", en:"Hover over a table to see what it joins to."};
+  var ers = [].slice.call(document.querySelectorAll('.er')).map(function(e){ return {er:e, note:document.getElementById(e.dataset.note)}; });
+  ers.forEach(function(o){
+  var er = o.er, erNote = o.note;
   er.querySelectorAll('.t').forEach(function(t){
     function on(){
       er.classList.add('hov');
@@ -854,6 +1036,7 @@ WHERE rank_total_country_account_cnt &lt;= 10
     function off(){ er.classList.remove('hov'); er.querySelectorAll('.t').forEach(function(o){o.classList.remove('hit');}); erNote.textContent = DEF[lang]; }
     t.addEventListener('pointerenter', on); t.addEventListener('pointerleave', off);
     t.setAttribute('tabindex','0'); t.addEventListener('focus', on); t.addEventListener('blur', off);
+  });
   });
 
   document.querySelectorAll('#shots .win').forEach(function(fig, i){
@@ -869,6 +1052,10 @@ WHERE rank_total_country_account_cnt &lt;= 10
   });
   lb.addEventListener('click', function(){ lb.hidden = true; });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.hidden = true; });
+  if (SHEET_URL){
+    document.getElementById('sheet-link').href = SHEET_URL;
+    document.getElementById('sheet-wrap').hidden = false;
+  }
   if (LOOKER_URL){
     document.getElementById('looker-link').href = LOOKER_URL;
     document.getElementById('looker-wrap').hidden = false;
@@ -983,6 +1170,149 @@ WHERE rank_total_country_account_cnt &lt;= 10
     try { navigator.clipboard.writeText(rawCur).then(function(){ done(true); }, fallback); } catch(e){ fallback(); }
   });
 
+  var D = {
+    cat:[['Cosmetics',221.305,88.011],['Office Supplies',378.666,73.412],['Household',278.874,69.160],['Baby Food',133.834,50.256],['Clothes',63.307,42.545],['Cereal',94.677,40.775],['Vegetables',82.038,33.617],['Meat',201.340,27.298],['Snacks',69.213,25.013],['Personal Care',43.346,13.291],['Beverages',27.426,9.051],['Fruits',4.955,1.280]],
+    year:[[2010,202.254,59.818],[2011,214.212,64.367],[2012,267.560,83.070],[2013,175.356,51.222],[2014,216.975,65.979],[2015,213.987,58.227],[2016,181.278,55.100],[2017,127.361,35.926]],
+    chan:[[2010,82.787,119.467],[2011,115.268,98.945],[2012,132.326,135.234],[2013,77.778,97.579],[2014,108.030,108.945],[2015,122.982,91.005],[2016,103.523,77.756],[2017,67.337,60.023]],
+    wk:[184,174,182,158,163,191,194],
+    wkn:{uk:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'], en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']},
+    sub:[['Southern Europe',166.296,29.6],['Eastern Europe',111.273,29.4],['Northern Europe',91.194,30.8],['Western Europe',79.794,29.7],['Western Asia',25.152,26.9]],
+    ctry:[['Andorra',15.410],['Ukraine',14.805],['Malta',14.610],['San Marino',13.793],['Hungary',13.786],['Macedonia',13.684],['Czech Republic',13.636],['Russia',13.268],['Bosnia and Herz.',13.258],['Greece',12.324]],
+    ship:[['Office Supplies',27.3],['Cereal',27.2],['Baby Food',26.6],['Cosmetics',25.9],['Meat',25.7],['Snacks',25.3],['Fruits',24.5],['Vegetables',24.4],['Beverages',23.9],['Household',23.6],['Clothes',23.5],['Personal Care',20.4]],
+    abc:[['Cosmetics',30.2,'A'],['Office Supplies',18.5,'A'],['Household',12.5,'A'],['Snacks',11.4,'A'],['Meat',7.0,'A'],['Vegetables',5.3,'A'],['Clothes',4.9,'B'],['Baby Food',4.2,'B'],['Beverages',3.5,'B'],['Personal Care',1.8,'C'],['Cereal',0.5,'C'],['Fruits',0.3,'C']]
+  };
+  function nf(v,d){ var s = v.toFixed(d); return lang === 'uk' ? s.replace('.',',') : s; }
+  function money(v){ return lang === 'uk' ? '$'+nf(v,1)+' млн' : '$'+nf(v,1)+'M'; }
+  function L(o){ return o[lang]; }
+  function hb(rows, max){
+    return rows.map(function(r,i){
+      return '<div class="hb '+(r.c||'')+'" style="--k:'+i+'"><span class="hl">'+r.l+'</span><span class="tr"><span class="fl" data-w="'+(r.v/max*100).toFixed(1)+'"></span></span><span class="v">'+(r.b?'<i>'+r.b+'</i>':'')+r.t+'</span></div>';
+    }).join('');
+  }
+  function vc(cols, max, grouped){
+    return '<div class="vc">'+cols.map(function(c){
+      var bars = c.v.map(function(v,j){
+        return '<div class="bar '+(c.cls&&c.cls[j]||'')+'" data-h="'+Math.round(v/max*230)+'" title="'+c.x+': '+c.tt[j]+'">'+(grouped?'':'<b>'+c.t[j]+'</b>')+'</div>';
+      }).join('');
+      return '<div class="col"><div class="bars">'+bars+'</div><span class="x">'+c.x+'</span></div>';
+    }).join('')+'</div>';
+  }
+  function note(uk, en){ return '<p class="cnote">'+(lang === 'uk' ? uk : en)+'</p>'; }
+  function maxOf(a,i){ return Math.max.apply(null, a.map(function(r){ return r[i]; })); }
+
+  var STEPS2 = [
+    {id:'category', sheet:'Category analysis',
+     t:{uk:'Категорії', en:'Categories'},
+     x:{uk:'Найбільше прибутку дають Cosmetics ($88,0 млн, маржа 39,8%), Office Supplies ($73,4 млн) і Household ($69,2 млн). Office Supplies і Meat дають великий дохід, але низьку маржу (19,4% і 13,6%): їхній прибуток залежить від собівартості. Clothes має найвищу маржу (67,2%) за невеликої виручки; найменше прибутку приносять Fruits і Beverages.',
+        en:'Cosmetics brings the most profit ($88.0M, 39.8% margin), followed by Office Supplies ($73.4M) and Household ($69.2M). Office Supplies and Meat generate large revenue but have low margins (19.4% and 13.6%), so their profit depends on the cost of goods. Clothes has the highest margin (67.2%) on modest revenue; Fruits and Beverages bring in the least profit.'},
+     tabs:[{uk:'Прибуток',en:'Profit'},{uk:'Виручка',en:'Revenue'},{uk:'Маржа',en:'Margin'}],
+     draw:function(tab){
+       var rows = D.cat.map(function(r){ return [r[0], r[1], r[2], r[2]/r[1]*100]; });
+       var k = tab === 0 ? 2 : (tab === 1 ? 1 : 3);
+       rows.sort(function(a,b){ return b[k]-a[k]; });
+       var max = rows[0][k];
+       return (
+         tab === 0 ? note('Прибуток за категоріями, $ млн','Profit by category, $M')
+         : tab === 1 ? note('Виручка за категоріями, $ млн','Revenue by category, $M')
+         : note('Маржа прибутку за категоріями','Profit margin by category')
+       ) + hb(rows.map(function(r,i){
+         return {l:r[0], v:r[k], t: tab === 2 ? nf(r[3],1)+'%' : money(r[k]), c: (tab === 2 ? r[0] === 'Clothes' || r[0] === 'Meat' || r[0] === 'Office Supplies' : i < 3) ? 'w' : ''};
+       }), max);
+     }},
+    {id:'geography', sheet:'Geography',
+     t:{uk:'Географія', en:'Geography'},
+     x:{uk:'Європа дає близько 95% прибутку. Південна Європа лідирує ($166,3 млн), Західна Азія найслабша: маржа там 26,9%.',
+        en:'Europe accounts for about 95% of profit. Southern Europe leads ($166.3M); Western Asia is the weakest, with a margin of 26.9%.'},
+     tabs:[{uk:'Прибуток по субрегіонах',en:'Profit by sub-region'},{uk:'Маржа',en:'Margin'},{uk:'Топ-10 країн',en:'Top 10 countries'}],
+     draw:function(tab){
+       if (tab === 2){
+         return note('Прибуток по країнах, $ млн','Profit by country, $M') + hb(D.ctry.map(function(r,i){ return {l:r[0], v:r[1], t:money(r[1]), c:i<3?'w':''}; }), D.ctry[0][1]);
+       }
+       if (tab === 1){
+         return note('Маржа прибутку по субрегіонах','Profit margin by sub-region') + hb(D.sub.map(function(r){ return {l:r[0], v:r[2], t:nf(r[2],1)+'%', c:r[0]==='Western Asia'?'w':''}; }), 35);
+       }
+       return note('Прибуток по субрегіонах','Profit by sub-region') + hb(D.sub.map(function(r,i){ return {l:r[0], v:r[1], t:money(r[1]), c:i===0?'w':''}; }), D.sub[0][1]);
+     }},
+    {id:'channels', sheet:'Sales channels',
+     t:{uk:'Канали', en:'Channels'},
+     x:{uk:'Онлайн і офлайн майже рівні: 625 і 621 замовлення, прибуток $235,2 млн і $238,5 млн.',
+        en:'Online and offline are almost equal: 625 and 621 orders, $235.2M and $238.5M in profit.'},
+     tabs:[{uk:'Виручка за роками',en:'Revenue by year'}],
+     draw:function(){
+       var max = Math.max(maxOf(D.chan,1), maxOf(D.chan,2));
+       return note('Виручка по роках і каналах, $ млн','Revenue by year and channel, $M')
+         + '<div class="legend"><span><i class="w"></i>Offline</span><span><i></i>Online</span></div>'
+         + vc(D.chan.map(function(r){ return {x:String(r[0]).replace('20','’'), v:[r[1],r[2]], cls:['w',''], t:[nf(r[1],0),nf(r[2],0)], tt:['Offline $'+nf(r[1],1)+(lang==='uk'?' млн':'M'),'Online $'+nf(r[2],1)+(lang==='uk'?' млн':'M')]}; }), max, true)
+         + '<div class="kv two-c"><div><small>Online</small><b>'+(lang==='uk'?'625 замовлень · $235,2 млн прибутку':'625 orders · $235.2M profit')+'</b></div><div><small>Offline</small><b>'+(lang==='uk'?'621 замовлення · $238,5 млн прибутку':'621 orders · $238.5M profit')+'</b></div></div>';
+     }},
+    {id:'dynamics', sheet:'Dynamics by year',
+     t:{uk:'Динаміка', en:'Trend'},
+     x:{uk:'Пік прибутку припав на 2012 рік ($83,1 млн). У 2013 він упав на 38%, а далі тримається на рівні $51–66 млн. 2017 рік неповний (до липня).',
+        en:'Profit peaked in 2012 ($83.1M). In 2013 it fell by 38% and has since stayed in the $51–66M range. 2017 is incomplete (through July).'},
+     tabs:[{uk:'Прибуток',en:'Profit'},{uk:'Виручка',en:'Revenue'}],
+     draw:function(tab){
+       var k = tab === 0 ? 2 : 1, max = maxOf(D.year,k);
+       return note(tab === 0 ? 'Прибуток по роках, $ млн' : 'Виручка по роках, $ млн', tab === 0 ? 'Profit by year, $M' : 'Revenue by year, $M')
+         + vc(D.year.map(function(r){ return {x:r[0]+(r[0]===2017?'*':''), v:[r[k]], cls:[r[0]===2012?'w':(r[0]===2017?'dim':'')], t:[nf(r[k],1)], tt:[money(r[k])]}; }), max, false)
+         + note('* 2017 — неповний рік, дані до липня','* 2017 is a partial year, data through July');
+     }},
+    {id:'weekdays', sheet:'Weekdays',
+     t:{uk:'Дні тижня', en:'Weekdays'},
+     x:{uk:'Найбільше замовлень надходить у неділю й суботу (194 і 191), найменше в четвер (158).',
+        en:'Most orders come on Sunday and Saturday (194 and 191), the fewest on Thursday (158).'},
+     tabs:[{uk:'Замовлення',en:'Orders'}],
+     draw:function(){
+       var max = Math.max.apply(null, D.wk), names = D.wkn[lang];
+       return note('Кількість замовлень за днем тижня','Number of orders by weekday')
+         + vc(D.wk.map(function(v,i){ return {x:names[i], v:[v], cls:[i>4?'w':''], t:[String(v)], tt:[String(v)]}; }), max, false);
+     }},
+    {id:'shipping', sheet:'Shipping time',
+     t:{uk:'Доставка', en:'Shipping'},
+     x:{uk:'Середній час від замовлення до відправки становить 24,9 дня. Кореляція прибутку з цим часом дорівнює 0,06: залежності між ними немає, тож прискорення відправки не змінить прибуток.',
+        en:'On average an order ships 24.9 days after it is placed. The correlation between profit and shipping time is 0.06: there is no relationship, so faster shipping would not change profit.'},
+     tabs:[{uk:'Дні до відправки',en:'Days to ship'}],
+     draw:function(){
+       return note('Середня кількість днів від замовлення до відправки, за категоріями','Average days from order to shipment, by category')
+         + hb(D.ship.map(function(r){ return {l:r[0], v:r[1], t:nf(r[1],1)+(lang==='uk'?' дн.':' d'), c:r[1]<21?'w':''}; }), 30)
+         + '<div class="callout"><b>r = '+nf(0.06,2)+'</b><span>'+(lang==='uk'?'Кореляція прибутку з часом до відправки: зв\'язку практично немає.':'Correlation between profit and time to ship: practically no relationship.')+'</span></div>';
+     }},
+    {id:'abc', sheet:'ABC analysis',
+     t:{uk:'ABC-аналіз', en:'ABC analysis'},
+     x:{uk:'ABC-аналіз за прибутком 2017 року. Клас A (80% прибутку): Cosmetics, Office Supplies, Household, Snacks, Meat, Vegetables. Клас B: Clothes, Baby Food, Beverages. Клас C: Personal Care, Cereal, Fruits.',
+        en:'ABC analysis by 2017 profit. Class A (80% of profit): Cosmetics, Office Supplies, Household, Snacks, Meat, Vegetables. Class B: Clothes, Baby Food, Beverages. Class C: Personal Care, Cereal, Fruits.'},
+     tabs:[{uk:'Частка прибутку',en:'Profit share'}],
+     draw:function(){
+       return note('Частка категорії в прибутку 2017 року та клас','Category share of 2017 profit and class')
+         + hb(D.abc.map(function(r){ return {l:r[0], v:r[1], t:nf(r[1],1)+'%', b:r[2], c:r[2]==='A'?'a':(r[2]==='B'?'w':'m')}; }), 32);
+     }}
+  ];
+  var flow2 = document.getElementById('flow2'), ex2Step = document.getElementById('ex2-step'), ex2Title = document.getElementById('ex2-title'), ex2Text = document.getElementById('ex2-text'), chartEl = document.getElementById('chart2'), chTitle = document.getElementById('ch-title');
+  var step2 = 1, tab2 = 0;
+  STEPS2.forEach(function(st, i){
+    if (i>0){ var l = document.createElement('div'); l.className = 'link'; l.setAttribute('aria-hidden','true'); flow2.appendChild(l); }
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'node'; b.setAttribute('role','tab'); b.dataset.step = i+1;
+    b.innerHTML = '<small></small><b>'+st.id+'</b>';
+    b.addEventListener('click', function(){ step2 = i+1; tab2 = 0; renderExplorer2(); });
+    flow2.appendChild(b);
+  });
+  function renderExplorer2(){
+    var st = STEPS2[step2-1];
+    flow2.querySelectorAll('.node').forEach(function(nd){
+      var n = parseInt(nd.dataset.step,10), on = n === step2;
+      nd.querySelector('small').textContent = LBL.step[lang] + n;
+      nd.classList.toggle('on', on); nd.setAttribute('aria-selected', on);
+    });
+    ex2Step.textContent = LBL.stepOf[lang](step2, STEPS2.length);
+    ex2Title.textContent = st.t[lang]; ex2Text.textContent = st.x[lang]; chTitle.textContent = st.sheet;
+    var tabs = st.tabs.length > 1 ? '<div class="ctabs" role="tablist">'+st.tabs.map(function(t,i){ return '<button type="button" class="ctab'+(i===tab2?' on':'')+'" data-i="'+i+'">'+t[lang]+'</button>'; }).join('')+'</div>' : '';
+    chartEl.innerHTML = tabs + st.draw(tab2);
+    chartEl.querySelectorAll('.ctab').forEach(function(bt){ bt.addEventListener('click', function(){ tab2 = parseInt(bt.dataset.i,10); renderExplorer2(); }); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      chartEl.querySelectorAll('[data-w]').forEach(function(e){ e.style.width = e.dataset.w + '%'; });
+      chartEl.querySelectorAll('[data-h]').forEach(function(e){ e.style.height = e.dataset.h + 'px'; });
+    }); });
+  }
+
   var EN = {
     "Про мене":"About me","Навички":"Skills","Освіта":"Education","Проєкти":"Projects","Контакти":"Contact",
     "М":"M","ЦІВКА":"TSIVKA",
@@ -1044,9 +1374,56 @@ WHERE rank_total_country_account_cnt &lt;= 10
     "Відкрити звіт у Looker Studio ↗":"Open the report in Looker Studio ↗",
     "Розбір запиту":"Query walkthrough","Показати весь код":"Show full code",
     "Основна навігація":"Main navigation","Кроки запиту":"Query steps",
-    "Коротка інформація у вигляді SQL-запиту":"Short profile written as a SQL query"
+    "Коротка інформація у вигляді SQL-запиту":"Short profile written as a SQL query",
+    "Аналіз продажів: категорії, регіони, канали":"Sales analysis: categories, regions, channels",
+    "Аналіз 1 246 замовлень із 45 країн за 2010–2017 роки: що приносить прибуток, як змінюються продажі та чи залежить результат від швидкості відправки. Підсумок: ключові метрики, динаміка й ABC-аналіз із висновками для бізнесу.":"An analysis of 1,246 orders from 45 countries over 2010–2017: what brings in profit, how sales change and whether the result depends on shipping speed. The outcome: key metrics, trends and an ABC analysis with business conclusions.",
+    "Google Sheets · ABC-аналіз":"Google Sheets · ABC analysis",
+    "ABC-аналіз":"ABC analysis",
+    "кореляція":"correlation",
+    "дашборд":"dashboard",
+    "прибуток за категоріями":"profit by category",
+    "Підсумковий проєкт · Google Sheets":"Final project · Google Sheets",
+    "Аналіз продажів":"Sales analysis",
+    "Аналіз 1 246 замовлень із 45 країн за 2010 – липень 2017 року в Google Sheets: які категорії, регіони й канали приносять прибуток, як змінюються продажі в часі та чи впливає швидкість відправки на результат.":"An analysis in Google Sheets of 1,246 orders from 45 countries, from 2010 to July 2017: which categories, regions and channels bring in profit, how sales change over time and whether shipping speed affects the result.",
+    "Інструмент":"Tool",
+    "Замовлень":"Orders",
+    "Країн":"Countries",
+    "Період":"Period",
+    "2010 – липень 2017":"2010 – July 2017",
+    "1 246":"1,246",
+    "Зібрати замовлення, довідник товарів і довідник країн в одну модель і з'ясувати, що саме приносить прибуток: які категорії, країни й канали продажів, як змінюється виручка в часі та чи залежить прибуток від швидкості відправки.":"Combine the orders, the product reference and the country reference into one model and find out what exactly brings in profit: which categories, countries and sales channels, how revenue changes over time and whether profit depends on shipping speed.",
+    "побачити, які категорії дають прибуток, а які лише оборот;":"see which categories bring profit and which only bring turnover;",
+    "знайти найсильніші регіони та порівняти онлайн з офлайном;":"find the strongest regions and compare online with offline;",
+    "зрозуміти, де закупівлі й ціни варто переглянути.":"understand where purchasing and prices are worth reviewing.",
+    "Категорія, країна й регіон підтягуються до замовлень із довідників products і countries.":"Category, country and region are pulled into the orders from the products and countries reference tables.",
+    "Маржа прибутку — це прибуток, поділений на виручку.":"Profit margin is profit divided by revenue.",
+    "1 246 замовлень: дати, канал, кількість, ціна, собівартість":"1,246 orders: dates, channel, quantity, price, cost",
+    "id товару та його категорія, 12 категорій":"product id and its category, 12 categories",
+    "код країни, країна, регіон і субрегіон":"country code, country, region and sub-region",
+    "рік, день тижня, днів до відправки та інтервал":"year, weekday, days to shipment and interval",
+    "Ключові метрики":"Key metrics",
+    "$1,60 млрд":"$1.60B",
+    "$473,7 млн":"$473.7M",
+    "29,6%":"29.6%",
+    "24,9 дня":"24.9 days",
+    "Виручка":"Revenue",
+    "Прибуток":"Profit",
+    "Маржа прибутку":"Profit margin",
+    "Середній час до відправки":"Average time to shipment",
+    "Розбір аналізу":"Analysis walkthrough",
+    "Кроки аналізу":"Analysis steps",
+    "Відкрити таблицю в Google Sheets ↗":"Open the spreadsheet in Google Sheets ↗",
+    "Висновки для бізнесу":"Business conclusions",
+    "01 · Асортимент":"01 · Assortment",
+    "02 · Маржа":"02 · Margin",
+    "03 · Ринки":"03 · Markets",
+    "04 · Динаміка":"04 · Trend",
+    "Зосередити асортимент і закупівлі на класі A, а для класу C переглянути ціни або прибрати позиції.":"Focus the assortment and purchasing on class A, and for class C review prices or drop the items.",
+    "Переглянути закупівельні ціни на Meat і Office Supplies, щоб підняти маржу.":"Review purchase prices for Meat and Office Supplies to raise the margin.",
+    "Розширювати присутність поза Європою: частка прибутку там мала.":"Expand the presence outside Europe: its share of profit is small.",
+    "Пояснити спад після 2012 року: перевірити ціни, асортимент і втрату клієнтів.":"Explain the decline after 2012: check prices, the assortment and customer churn."
   };
-  var SKIP = '#ex-step,#ex-title,#ex-text,#er-note,#copy-btn,h1.name,#flow,#sqlpre,#typed,script,style';
+  var SKIP = '#ex-step,#ex-title,#ex-text,.er-note,#copy-btn,h1.name,#flow,#sqlpre,#typed,#flow2,#ex2-step,#ex2-title,#ex2-text,#ch-title,#chart2,script,style';
   var tnodes = [];
   (function(){
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
@@ -1069,8 +1446,8 @@ WHERE rank_total_country_account_cnt &lt;= 10
     lang = l;
     try { localStorage.setItem('lang', l); } catch(e){}
     document.documentElement.lang = (l === 'en') ? 'en' : 'uk';
-    applyStatic(); buildName(); renderSql(); flowLabels(); select(curStep, true);
-    btn.textContent = LBL.copy[lang]; erNote.textContent = DEF[lang]; updateTitle();
+    applyStatic(); buildName(); renderSql(); flowLabels(); select(curStep, true); renderExplorer2();
+    btn.textContent = LBL.copy[lang]; ers.forEach(function(o){ o.note.textContent = DEF[lang]; }); updateTitle();
     document.querySelectorAll('#shots img').forEach(function(im){ im.alt = im.closest('figure').querySelector('figcaption').textContent; });
     sw.forEach(function(b){ var on = b.dataset.lang === l; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   }
