@@ -256,13 +256,15 @@ pre.sql.focus .l.act{opacity:1;background:rgba(106,165,255,.09)}
 .k{color:var(--kw);font-weight:500}.f{color:var(--fn)}.s{color:var(--str)}.c{color:var(--cm);font-style:italic}.n{color:var(--num)}
 
 .feature+.feature{margin-top:18px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.kpis .kpi{grid-column:span 2}
+.kpis .kpi:nth-child(n+4){grid-column:span 3}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;transition:border-color .3s,background .3s}
 .kpi:hover{border-color:rgba(106,165,255,.5);background:var(--panel-strong)}
 .kpi:first-child{background:linear-gradient(135deg,rgba(106,165,255,.16),rgba(255,179,71,.07))}
 .two>*,.kpis>*{min-width:0}
 .chip{max-width:100%;overflow-wrap:anywhere}
-.kpi b{display:block;font:700 clamp(22px,2.7vw,32px)/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi b{display:block;font:700 clamp(22px,2.7vw,32px)/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kpi span{display:block;margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.45}
 .explorer .win{min-width:0}
 .chart-body{padding:22px;min-height:470px}
@@ -300,7 +302,8 @@ pre.sql.focus .l.act{opacity:1;background:rgba(106,165,255,.09)}
 [hidden]{display:none!important}
 @media (max-width:900px){
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .kpi:first-child{grid-column:span 2}
+  .kpis .kpi,.kpis .kpi:nth-child(n+4){grid-column:auto}
+  .kpis .kpi:first-child{grid-column:span 2}
   .chart-body{min-height:0}
   .hero-grid{grid-template-columns:1fr}
   .c-about,.c-num,.s-sql,.s-vis,.s-sheets,.s-py,.s-db{grid-column:span 12}
@@ -324,9 +327,14 @@ pre.sql.focus .l.act{opacity:1;background:rgba(106,165,255,.09)}
   .brand{display:none}
   .pill{padding-left:8px}
 }
-@media (max-width:420px){
+@media (max-width:400px){
+  .vc{gap:2px}
+  .vc .x{font-size:9px;letter-spacing:-.03em}
+  .vc .bar b{font-size:9px}
+}
+@media (max-width:560px){
   .kpis{grid-template-columns:1fr}
-  .kpi:first-child{grid-column:auto}
+  .kpis .kpi:first-child{grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
